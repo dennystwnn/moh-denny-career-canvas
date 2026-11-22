@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SiteHeader } from "../components/portfolio/SiteHeader";
+import { SiteFooter } from "../components/portfolio/SiteFooter";
 
 function NotFoundComponent() {
   return (
@@ -82,10 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Moh. Denny Setiawan — Portofolio" },
-      { name: "description", content: "Portofolio Moh. Denny Setiawan, IT Security Specialist." },
+      { name: "description", content: "Portofolio Moh. Denny Setiawan, Healthcare IT." },
       { name: "author", content: "Moh. Denny Setiawan" },
       { property: "og:title", content: "Moh. Denny Setiawan — Portofolio" },
-      { property: "og:description", content: "Portofolio Moh. Denny Setiawan, IT Security Specialist." },
+      { property: "og:description", content: "Portofolio Moh. Denny Setiawan, Healthcare IT." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -128,8 +130,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="flex min-h-screen flex-col bg-background">
+        <SiteHeader />
+        <main className="flex-1">
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </div>
     </QueryClientProvider>
   );
 }

@@ -1,236 +1,176 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, BookOpen, GraduationCap, Linkedin, MapPin, ShieldCheck } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, Award, HeartPulse, Linkedin, MonitorCog, Network, ShieldCheck } from "lucide-react";
 
+import heroImg from "@/assets/hero-hospital-it.jpg";
+import { ContactCta } from "@/components/portfolio/ContactCta";
 import { Button } from "@/components/ui/button";
-import { Section } from "@/components/portfolio/Section";
-import { education, experiences, profile, publications, skillGroups } from "@/data/profile";
-
-const title = "Moh. Denny Setiawan — IT Security Specialist";
-const description =
-  "Portofolio Moh. Denny Setiawan, IT Security di PT Sarana Pactindo. Fokus pada jaringan komputer, keamanan siber, dan administrasi Linux.";
+import { highlights, profile, skillGroups, softSkills, values } from "@/data/profile";
+import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-    ],
+    meta: pageMeta(
+      "Moh. Denny Setiawan — Healthcare IT",
+      "Portofolio Moh. Denny Setiawan, Staff IT RSUD Nganjuk yang mendukung layanan kesehatan lewat teknologi dan IT support.",
+    ),
   }),
   component: Index,
 });
 
-const nav = [
-  { id: "tentang", label: "Tentang" },
-  { id: "pengalaman", label: "Pengalaman" },
-  { id: "keahlian", label: "Keahlian" },
-  { id: "publikasi", label: "Publikasi" },
-  { id: "pendidikan", label: "Pendidikan" },
-  { id: "kontak", label: "Kontak" },
+const focus = [
+  { icon: MonitorCog, title: "IT Support", text: "Dukungan cepat untuk pengguna dan perangkat di seluruh unit." },
+  { icon: Network, title: "Infrastruktur", text: "Menjaga jaringan dan sistem tetap tersedia setiap saat." },
+  { icon: HeartPulse, title: "Healthcare IT", text: "Teknologi yang mendukung mutu layanan dan akreditasi." },
+  { icon: ShieldCheck, title: "Kualitas", text: "Sistem andal lewat pengujian dan perbaikan berkelanjutan." },
 ];
 
-function initials(name: string) {
-  return name
-    .replace(/\./g, "")
-    .split(" ")
-    .filter(Boolean)
-    .slice(1, 3)
-    .map((p) => p[0])
-    .join("");
-}
-
 function Index() {
+  const allSkills = [...skillGroups.flatMap((g) => g.items), ...softSkills];
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-          <a href="#top" className="font-display text-lg font-medium text-foreground">
-            Denny Setiawan
-          </a>
-          <nav className="hidden gap-6 md:flex">
-            {nav.map((n) => (
-              <a
-                key={n.id}
-                href={`#${n.id}`}
-                className="text-sm text-muted-foreground transition-colors hover:text-primary"
-              >
-                {n.label}
-              </a>
-            ))}
-          </nav>
-          <Button asChild size="sm">
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin /> LinkedIn
-            </a>
-          </Button>
-        </div>
-      </header>
-
-      <main id="top" className="mx-auto max-w-5xl px-6">
-        {/* Intro */}
-        <section className="grid gap-10 py-16 md:grid-cols-[1fr_auto] md:items-end md:py-24">
-          <div className="animate-rise">
-            <p className="eyebrow flex items-center gap-2">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
-              Tersedia untuk peluang baru
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-hero">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-14 md:grid-cols-[1.1fr_1fr] md:pb-28 md:pt-20">
+          <div>
+            <p className="eyebrow animate-rise flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+              {profile.position} · {profile.workplace}
             </p>
-            <h1 className="mt-5 font-display text-5xl font-normal leading-[1.05] tracking-tight text-foreground md:text-7xl">
+            <h1 className="animate-rise mt-5 font-display text-5xl leading-[1.02] tracking-tight text-foreground md:text-7xl [animation-delay:80ms]">
               {profile.name}
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              <span className="font-medium text-foreground">{profile.role}</span> di{" "}
-              {profile.company}. Menjaga sistem dan jaringan tetap aman, dengan fokus pada
-              keamanan siber dan infrastruktur jaringan.
+            <p className="animate-rise mt-4 font-display text-2xl italic leading-snug text-primary md:text-3xl [animation-delay:140ms]">
+              {profile.headline}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-brass" /> {profile.location}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-brass" /> Cybersecurity · Network
-              </span>
+            <p className="animate-rise mt-5 max-w-lg leading-relaxed text-muted-foreground [animation-delay:200ms]">
+              {profile.intro}
+            </p>
+            <div className="animate-rise mt-8 flex flex-wrap gap-3 [animation-delay:260ms]">
+              <Button asChild size="lg">
+                <Link to="/pengalaman">
+                  Lihat pengalaman <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                  <Linkedin /> Profil LinkedIn
+                </a>
+              </Button>
             </div>
           </div>
-          <div
-            className="animate-rise hidden h-36 w-36 items-center md:flex justify-center rounded-full border border-rule bg-card font-display text-5xl text-primary shadow-paper md:h-44 md:w-44"
-            style={{ animationDelay: "120ms" }}
-            aria-hidden
-          >
-            {initials(profile.name)}
-          </div>
-        </section>
 
-        <div className="grid grid-cols-3 border-y border-rule">
-          {profile.stats.map((s, i) => (
-            <div
-              key={s.label}
-              className={`py-6 ${i > 0 ? "border-l border-rule pl-4 md:pl-8" : ""}`}
-            >
-              <p className="font-display text-3xl text-foreground md:text-4xl">{s.value}</p>
-              <p className="mt-1 text-xs text-muted-foreground md:text-sm">{s.label}</p>
+          <div className="animate-rise relative [animation-delay:200ms]">
+            <div className="overflow-hidden rounded-2xl border border-border shadow-lift">
+              <img
+                src={heroImg}
+                alt="Ruang kerja tim IT rumah sakit dengan layar pemantauan jaringan"
+                className="aspect-[4/3] w-full object-cover"
+                width={1536}
+                height={1024}
+              />
+            </div>
+            <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-paper md:-left-8">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-soft text-accent-foreground">
+                <Award className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-foreground">Akreditasi {profile.workplace}</p>
+                <p className="text-xs text-muted-foreground">Kontribusi tim IT · 2026</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills marquee */}
+      <div className="overflow-hidden border-y border-border bg-card py-4">
+        <div className="animate-marquee flex w-max gap-10">
+          {[...allSkills, ...allSkills].map((s, i) => (
+            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-xl text-muted-foreground">
+              {s}
+              <span className="h-1.5 w-1.5 rounded-full bg-brass" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Focus */}
+      <section className="mx-auto max-w-6xl px-6 pt-24">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">Fokus kerja</p>
+            <h2 className="mt-3 max-w-xl font-display text-4xl leading-tight text-foreground md:text-5xl">
+              Apa yang saya kerjakan
+            </h2>
+          </div>
+          <Link to="/keahlian" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+            Semua keahlian <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {focus.map((f) => (
+            <div key={f.title} className="card-lift rounded-xl border border-border bg-card p-6">
+              <f.icon className="h-6 w-6 text-primary" />
+              <h3 className="mt-5 text-lg font-semibold text-foreground">{f.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
             </div>
           ))}
         </div>
+      </section>
 
-        <Section id="tentang" index="01" title="Tentang">
-          <p className="max-w-2xl text-lg leading-relaxed text-foreground/85">{profile.summary}</p>
-        </Section>
-
-        <Section id="pengalaman" index="02" title="Pengalaman">
-          <ol className="space-y-10">
-            {experiences.map((e) => (
-              <li key={e.title} className="relative border-l border-rule pl-6">
-                <span
-                  className={`absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full ${
-                    e.current ? "bg-primary" : "border border-rule bg-background"
-                  }`}
-                />
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="text-lg font-semibold text-foreground">{e.title}</h3>
-                  <p className="font-mono text-xs text-muted-foreground">{e.period}</p>
-                </div>
-                <p className="mt-1 text-sm text-primary">
-                  {e.org} <span className="text-muted-foreground">· {e.place} · {e.kind}</span>
-                </p>
-                <ul className="mt-3 space-y-1.5">
-                  {e.points.map((p) => (
-                    <li key={p} className="flex gap-3 text-sm leading-relaxed text-foreground/80">
-                      <span className="mt-2 h-px w-3 shrink-0 bg-brass" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section id="keahlian" index="03" title="Keahlian">
-          <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
-            {skillGroups.map((g) => (
-              <div key={g.title} className="bg-card p-6">
-                <p className="eyebrow">{g.title}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {g.items.map((s) => (
-                    <span
-                      key={s}
-                      className="rounded-full bg-primary-soft px-3 py-1 text-sm text-accent-foreground"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
+      {/* Values band */}
+      <section className="mx-auto mt-24 max-w-6xl px-6">
+        <div className="rounded-2xl bg-ink px-8 py-12 text-ink-foreground md:px-12 md:py-14">
+          <p className="eyebrow text-ink-muted">Nilai yang saya pegang</p>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v, i) => (
+              <div key={v.title}>
+                <p className="font-mono text-xs text-brass">0{i + 1}</p>
+                <h3 className="mt-2 font-display text-2xl">{v.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{v.text}</p>
               </div>
             ))}
           </div>
-        </Section>
+        </div>
+      </section>
 
-        <Section id="publikasi" index="04" title="Publikasi">
-          {publications.map((p) => (
+      {/* Highlights preview */}
+      <section className="mx-auto max-w-6xl px-6 pt-24">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">Sorotan terbaru</p>
+            <h2 className="mt-3 font-display text-4xl leading-tight text-foreground md:text-5xl">Dari LinkedIn</h2>
+          </div>
+          <Link to="/sorotan" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+            Semua sorotan <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {highlights.map((h) => (
             <a
-              key={p.title}
-              href={p.url}
+              key={h.title}
+              href={h.url}
               target="_blank"
               rel="noreferrer"
-              className="group flex gap-5 rounded-lg border border-border bg-card p-6 shadow-paper transition-colors hover:border-primary"
+              className="card-lift group rounded-xl border border-border bg-card p-7"
             >
-              <BookOpen className="mt-1 h-5 w-5 shrink-0 text-brass" />
-              <div className="flex-1">
-                <h3 className="font-display text-xl leading-snug text-foreground group-hover:text-primary">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">{p.authors}</p>
-                <p className="mt-1 font-mono text-xs text-muted-foreground">
-                  {p.venue} · {p.year}
-                </p>
+              <div className="flex items-center justify-between">
+                <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-medium text-accent-foreground">
+                  {h.tag}
+                </span>
+                <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-primary" />
               </div>
-              <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground group-hover:text-primary" />
+              <h3 className="mt-5 font-display text-2xl leading-snug text-foreground">{h.title}</h3>
+              <p className="mt-3 font-mono text-xs text-muted-foreground">{h.date}</p>
             </a>
           ))}
-        </Section>
-
-        <Section id="pendidikan" index="05" title="Pendidikan">
-          {education.map((ed) => (
-            <div key={ed.school} className="flex gap-5">
-              <GraduationCap className="mt-1 h-5 w-5 shrink-0 text-brass" />
-              <div>
-                <h3 className="text-lg font-semibold text-foreground">{ed.school}</h3>
-                <p className="text-sm text-primary">{ed.degree}</p>
-                <p className="mt-1 text-sm text-muted-foreground">Peminatan: {ed.focus}</p>
-              </div>
-            </div>
-          ))}
-        </Section>
-
-        <Section id="kontak" index="06" title="Kontak">
-          <div className="rounded-lg border border-border bg-card p-8 shadow-paper md:p-10">
-            <p className="font-display text-3xl leading-tight text-foreground md:text-4xl">
-              Mari terhubung dan berdiskusi.
-            </p>
-            <p className="mt-3 max-w-lg text-muted-foreground">
-              Terbuka untuk peluang kerja, kolaborasi, dan diskusi seputar keamanan siber serta
-              jaringan.
-            </p>
-            <Button asChild size="lg" className="mt-6">
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                <Linkedin /> Hubungi via LinkedIn
-              </a>
-            </Button>
-          </div>
-        </Section>
-      </main>
-
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-6 py-8 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} {profile.name}</p>
-          <p className="font-mono">{profile.location}</p>
         </div>
-      </footer>
-    </div>
+      </section>
+
+      <ContactCta />
+    </>
   );
 }

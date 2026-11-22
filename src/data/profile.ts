@@ -1,23 +1,44 @@
 export const profile = {
   name: "Moh. Denny Setiawan",
-  role: "IT Security Specialist",
-  company: "PT Sarana Pactindo",
-  location: "Jakarta, Indonesia",
+  shortName: "Denny Setiawan",
+  role: "Healthcare IT",
+  headline: "Teknologi yang membuat layanan rumah sakit berjalan lancar.",
+  workplace: "RSUD Nganjuk",
+  position: "Staff IT",
+  location: "Nganjuk, Jawa Timur",
   linkedin: "https://www.linkedin.com/in/moh-dennysetiawan",
-  summary:
-    "Mahasiswa Teknik Informatika Universitas Mercu Buana yang berfokus pada jaringan komputer dan keamanan siber. Pengalaman saya di dunia IT berawal dari upaya sederhana memahami kehidupan manusia melalui teknologi komputer. Antusias, bermotivasi tinggi, memiliki jiwa kepemimpinan dan inisiatif, serta selalu mencari tantangan baru.",
-  stats: [
-    { value: "3+", label: "Tahun pengalaman" },
-    { value: "500+", label: "Koneksi profesional" },
-    { value: "3", label: "Program keahlian" },
+  intro:
+    "Staff IT di RSUD Nganjuk yang mendukung layanan kesehatan lewat teknologi dan IT support, agar dokter, perawat, dan staf bisa fokus melayani pasien.",
+  about: [
+    "Sebagai Staff IT di RSUD Nganjuk, peran saya adalah memastikan teknologi bekerja untuk orang-orang yang merawat pasien. Dari dukungan pengguna sehari-hari hingga kesiapan sistem, saya percaya IT yang baik adalah IT yang tidak terasa — semuanya berjalan lancar.",
+    "Saya terlibat dalam perjalanan akreditasi rumah sakit, sebuah pengalaman yang menegaskan pentingnya kolaborasi, kerja tim, dan perbaikan berkelanjutan dalam menghadirkan layanan kesehatan yang berkualitas dan menjamin keselamatan pasien.",
+    "Saya terus belajar dan berkembang — termasuk memperdalam software testing — karena sistem yang andal dimulai dari kualitas yang diuji dengan baik.",
   ],
 };
+
+export const values = [
+  {
+    title: "Kolaborasi",
+    text: "Teknologi rumah sakit berhasil saat IT, tenaga medis, dan manajemen bergerak bersama.",
+  },
+  {
+    title: "Kerja tim",
+    text: "Mendukung rekan di setiap unit agar pekerjaan harian tidak terhambat masalah teknis.",
+  },
+  {
+    title: "Perbaikan berkelanjutan",
+    text: "Selalu mencari cara agar sistem dan proses hari ini lebih baik dari kemarin.",
+  },
+  {
+    title: "Keselamatan pasien",
+    text: "Setiap sistem yang andal pada akhirnya melindungi pasien dan kualitas layanan.",
+  },
+];
 
 export type Experience = {
   title: string;
   org: string;
   period: string;
-  place: string;
   kind: string;
   current?: boolean;
   points: string[];
@@ -25,74 +46,82 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    title: "IT Security",
-    org: "PT Sarana Pactindo",
-    period: "Feb 2024 — Sekarang",
-    place: "Jakarta",
-    kind: "Penuh waktu · Operasional",
+    title: "Staff IT",
+    org: "RSUD Nganjuk",
+    period: "Sekarang",
+    kind: "Healthcare IT · IT Support",
     current: true,
     points: [
-      "Menjaga keamanan infrastruktur di perusahaan penyedia solusi perbankan digital yang dipercaya lebih dari 30 bank.",
-      "Bertanggung jawab pada operasional keamanan sistem dan jaringan dalam tim IT Security.",
+      "Memberikan dukungan teknologi dan IT support untuk operasional layanan rumah sakit.",
+      "Berkontribusi dari sisi IT dalam proses akreditasi RSUD Nganjuk.",
+      "Berkolaborasi dengan berbagai unit untuk menjaga kelancaran layanan dan keselamatan pasien.",
     ],
   },
   {
-    title: "Cybersecurity Technician for Entry-Level",
-    org: "Metrodata Academy",
-    period: "Agu 2023 — Des 2023",
-    place: "Jakarta",
-    kind: "Program pelatihan",
+    title: "Pengembangan diri — Software Testing",
+    org: "Great Learning Academy",
+    period: "2024",
+    kind: "Kursus daring · Bersertifikat",
     points: [
-      "Mempelajari Ethical Hacking, Cybersecurity Practitioner, dan Network Defense.",
-    ],
-  },
-  {
-    title: "Red Hat & IBM Academy — Hybrid Cloud AI",
-    org: "Infinite Learning Indonesia",
-    period: "Feb 2023 — Jun 2023",
-    place: "Batam",
-    kind: "Program pelatihan",
-    points: [
-      "Administrasi sistem Linux: konektivitas jaringan, LVM, manajemen user & group, dan instalasi otomatis.",
-      "Manajemen penyimpanan dan SELinux.",
-      "Mempelajari peran AI Practitioner dalam transformasi digital perusahaan dan penerapan pola AI.",
+      "Menyelesaikan kursus “Software Testing Tutorial” untuk memahami dasar pengujian perangkat lunak.",
     ],
   },
 ];
 
 export const skillGroups = [
   {
-    title: "Keamanan Siber",
-    items: ["Network Defense", "Ethical Hacking", "Security Operations", "Hardening Sistem"],
+    title: "IT Support",
+    items: ["Helpdesk & dukungan pengguna", "Troubleshooting perangkat", "Instalasi & perawatan PC", "Printer & periferal"],
   },
   {
-    title: "Jaringan",
-    items: ["Computer Network", "SD-WAN", "Konektivitas Jaringan", "Troubleshooting"],
+    title: "Infrastruktur",
+    items: ["Jaringan komputer", "Konektivitas antarunit", "Pemeliharaan sistem", "Pencadangan data"],
   },
   {
-    title: "Sistem & Cloud",
-    items: ["Red Hat Enterprise Linux", "LVM & Storage", "SELinux", "Hybrid Cloud"],
+    title: "Healthcare IT",
+    items: ["Dukungan sistem informasi RS", "Kesiapan akreditasi", "Dokumentasi IT", "Keamanan data pasien"],
   },
   {
-    title: "Pribadi",
-    items: ["Kepemimpinan", "Inisiatif", "Cepat belajar", "Kerja tim"],
+    title: "Kualitas Software",
+    items: ["Software testing", "Pengujian fungsional", "Pelaporan bug", "Uji penerimaan pengguna"],
   },
 ];
 
-export const publications = [
+export const softSkills = ["Kolaborasi", "Kerja tim", "Komunikasi", "Pemecahan masalah", "Cepat belajar", "Perbaikan berkelanjutan"];
+
+export const certifications = [
   {
-    title: "Analisis dan Implementasi SD-WAN dengan Media Akses Versa pada Jaringan PT. Lintasarta",
-    authors: "Tedi Suarna, Taufik Firmansyah, Muhammad Denny Setiawan",
-    venue: "Jurnal Ilmu Teknik dan Komputer (JITKOM) · Vol. 9 No. 2",
-    year: "2025",
-    url: "https://publikasi.mercubuana.ac.id/index.php/jitkom/issue/view/1123",
+    title: "Software Testing Tutorial",
+    issuer: "Great Learning Academy",
+    year: "2024",
+    url: "https://www.linkedin.com/posts/moh-dennysetiawan_software-testing-tutorial-course-completion-activity-7232631713611276288-oJhJ",
   },
 ];
 
-export const education = [
+export const highlights = [
   {
-    school: "Universitas Mercu Buana",
-    degree: "S1 Teknik Informatika",
-    focus: "Jaringan Komputer & Keamanan Siber",
+    date: "November 2026",
+    tag: "Akreditasi",
+    title: "Bagian dari perjalanan akreditasi rumah sakit",
+    text: "Pengalaman berharga yang menegaskan pentingnya kolaborasi, kerja tim, dan perbaikan berkelanjutan untuk layanan kesehatan yang berkualitas dan aman bagi pasien. Sebagai bagian dari tim IT RSUD Nganjuk, saya berkontribusi lewat teknologi dan IT support.",
+    tags: ["#HealthcareIT", "#Teamwork", "#ContinuousImprovement"],
+    url: "https://www.linkedin.com/posts/moh-dennysetiawan_healthcareit-informationtechnology-teamwork-activity-7524387884917968896-iju4",
+  },
+  {
+    date: "Agustus 2024",
+    tag: "Sertifikat",
+    title: "Menyelesaikan kursus Software Testing Tutorial",
+    text: "Kursus dari Great Learning Academy tentang dasar-dasar pengujian perangkat lunak — bekal untuk memastikan sistem yang dipakai sehari-hari benar-benar andal.",
+    tags: ["#GreatLearningAcademy", "#SoftwareTesting"],
+    url: "https://www.linkedin.com/posts/moh-dennysetiawan_software-testing-tutorial-course-completion-activity-7232631713611276288-oJhJ",
   },
 ];
+
+export const navItems = [
+  { to: "/", label: "Beranda" },
+  { to: "/tentang", label: "Tentang" },
+  { to: "/pengalaman", label: "Pengalaman" },
+  { to: "/keahlian", label: "Keahlian" },
+  { to: "/sorotan", label: "Sorotan" },
+  { to: "/kontak", label: "Kontak" },
+] as const;

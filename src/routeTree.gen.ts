@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as KeahlianRouteImport } from './routes/keahlian'
+import { Route as KontakRouteImport } from './routes/kontak'
+import { Route as PengalamanRouteImport } from './routes/pengalaman'
+import { Route as SorotanRouteImport } from './routes/sorotan'
+import { Route as TentangRouteImport } from './routes/tentang'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KeahlianRoute = KeahlianRouteImport.update({
+  id: '/keahlian',
+  path: '/keahlian',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontakRoute = KontakRouteImport.update({
+  id: '/kontak',
+  path: '/kontak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengalamanRoute = PengalamanRouteImport.update({
+  id: '/pengalaman',
+  path: '/pengalaman',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SorotanRoute = SorotanRouteImport.update({
+  id: '/sorotan',
+  path: '/sorotan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TentangRoute = TentangRouteImport.update({
+  id: '/tentang',
+  path: '/tentang',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/keahlian': typeof KeahlianRoute
+  '/kontak': typeof KontakRoute
+  '/pengalaman': typeof PengalamanRoute
+  '/sorotan': typeof SorotanRoute
+  '/tentang': typeof TentangRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/keahlian': typeof KeahlianRoute
+  '/kontak': typeof KontakRoute
+  '/pengalaman': typeof PengalamanRoute
+  '/sorotan': typeof SorotanRoute
+  '/tentang': typeof TentangRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/keahlian': typeof KeahlianRoute
+  '/kontak': typeof KontakRoute
+  '/pengalaman': typeof PengalamanRoute
+  '/sorotan': typeof SorotanRoute
+  '/tentang': typeof TentangRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/keahlian' | '/kontak' | '/pengalaman' | '/sorotan' | '/tentang'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/keahlian' | '/kontak' | '/pengalaman' | '/sorotan' | '/tentang'
+  id:
+    | '__root__'
+    | '/'
+    | '/keahlian'
+    | '/kontak'
+    | '/pengalaman'
+    | '/sorotan'
+    | '/tentang'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  KeahlianRoute: typeof KeahlianRoute
+  KontakRoute: typeof KontakRoute
+  PengalamanRoute: typeof PengalamanRoute
+  SorotanRoute: typeof SorotanRoute
+  TentangRoute: typeof TentangRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/keahlian': {
+      id: '/keahlian'
+      path: '/keahlian'
+      fullPath: '/keahlian'
+      preLoaderRoute: typeof KeahlianRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontak': {
+      id: '/kontak'
+      path: '/kontak'
+      fullPath: '/kontak'
+      preLoaderRoute: typeof KontakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengalaman': {
+      id: '/pengalaman'
+      path: '/pengalaman'
+      fullPath: '/pengalaman'
+      preLoaderRoute: typeof PengalamanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sorotan': {
+      id: '/sorotan'
+      path: '/sorotan'
+      fullPath: '/sorotan'
+      preLoaderRoute: typeof SorotanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tentang': {
+      id: '/tentang'
+      path: '/tentang'
+      fullPath: '/tentang'
+      preLoaderRoute: typeof TentangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  KeahlianRoute: KeahlianRoute,
+  KontakRoute: KontakRoute,
+  PengalamanRoute: PengalamanRoute,
+  SorotanRoute: SorotanRoute,
+  TentangRoute: TentangRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

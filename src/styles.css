@@ -60,7 +60,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-line: var(--ink-line);
   --shadow-paper: var(--shadow-paper);
+  --shadow-lift: var(--shadow-lift);
 }
 
 :root {
@@ -88,6 +93,13 @@
   --rule: oklch(0.82 0.012 85);
   --input: oklch(0.89 0.01 85);
   --ring: oklch(0.42 0.075 175);
+  --ink: oklch(0.27 0.045 200);
+  --ink-foreground: oklch(0.97 0.008 85);
+  --ink-muted: oklch(0.75 0.025 190);
+  --ink-line: oklch(0.36 0.04 200);
+  --gradient-hero: radial-gradient(60rem 30rem at 85% -10%, oklch(0.92 0.045 175 / 70%), transparent 60%),
+    radial-gradient(40rem 24rem at -10% 110%, oklch(0.93 0.04 80 / 60%), transparent 60%);
+  --shadow-lift: 0 2px 0 oklch(0.2 0.02 250 / 4%), 0 24px 48px -24px oklch(0.3 0.06 190 / 35%);
   --shadow-paper: 0 1px 0 oklch(0.2 0.02 250 / 4%), 0 12px 32px -18px oklch(0.2 0.02 250 / 22%);
 }
 
@@ -125,4 +137,45 @@
 
 @utility animate-rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+
+@utility nav-link {
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  transition: color 0.2s, background-color 0.2s;
+  &:hover {
+    color: var(--foreground);
+  }
+  &[data-active="true"] {
+    background-color: var(--primary-soft);
+    color: var(--accent-foreground);
+  }
+}
+
+@utility card-lift {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s, border-color 0.3s;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--primary);
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-rise { animation: none; }
 }
