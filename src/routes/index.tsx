@@ -4,33 +4,33 @@ import { ArrowRight, ArrowUpRight, Award, HeartPulse, Linkedin, MonitorCog, Netw
 import heroImg from "@/assets/hero-hospital-it.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { Button } from "@/components/ui/button";
-import { highlights, profile, skillGroups, softSkills, values } from "@/data/profile";
+import { highlights, profile, skillGroups, softSkills, topSkills, values } from "@/data/profile";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: pageMeta(
-      "Moh. Denny Setiawan — Healthcare IT",
-      "Portofolio Moh. Denny Setiawan, Staff IT RSUD Nganjuk yang mendukung layanan kesehatan lewat teknologi dan IT support.",
+      "Moh. Denny Setiawan — IT Technical Support & IT Consultant",
+      "Portofolio Moh. Denny Setiawan, IT Technical Support & IT Consultant — IT Staff RSUD Nganjuk sejak 2023.",
     ),
   }),
   component: Index,
 });
 
 const focus = [
-  { icon: MonitorCog, title: "IT Support", text: "Dukungan cepat untuk pengguna dan perangkat di seluruh unit." },
-  { icon: Network, title: "Infrastruktur", text: "Menjaga jaringan dan sistem tetap tersedia setiap saat." },
-  { icon: HeartPulse, title: "Healthcare IT", text: "Teknologi yang mendukung mutu layanan dan akreditasi." },
-  { icon: ShieldCheck, title: "Kualitas", text: "Sistem andal lewat pengujian dan perbaikan berkelanjutan." },
+  { icon: MonitorCog, title: "IT Technical Support", text: "Dukungan perangkat keras dan pengguna, termasuk bantuan jarak jauh lewat AnyDesk." },
+  { icon: Network, title: "Infrastruktur & Data", text: "Jaringan komputer dan penyimpanan data Synology yang andal." },
+  { icon: HeartPulse, title: "Healthcare IT", text: "Mendukung layanan RSUD Nganjuk dan proses akreditasi rumah sakit." },
+  { icon: ShieldCheck, title: "IT Consulting", text: "Membantu memilih dan menerapkan solusi teknologi yang tepat guna." },
 ];
 
 function Index() {
-  const allSkills = [...skillGroups.flatMap((g) => g.items), ...softSkills];
+  const allSkills = [...new Set([...topSkills, ...skillGroups.flatMap((g) => g.items), ...softSkills])];
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-hero">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-14 md:grid-cols-[1.1fr_1fr] md:pb-28 md:pt-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-14 md:grid-cols-[1.1fr_1fr] md:pb-32 md:pt-20">
           <div>
             <p className="eyebrow animate-rise flex items-center gap-2">
               <span className="relative flex h-2 w-2">
@@ -43,7 +43,7 @@ function Index() {
               {profile.name}
             </h1>
             <p className="animate-rise mt-4 font-display text-2xl italic leading-snug text-primary md:text-3xl [animation-delay:140ms]">
-              {profile.headline}
+              {profile.role}
             </p>
             <p className="animate-rise mt-5 max-w-lg leading-relaxed text-muted-foreground [animation-delay:200ms]">
               {profile.intro}
@@ -77,16 +77,31 @@ function Index() {
                 <Award className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-foreground">Akreditasi {profile.workplace}</p>
-                <p className="text-xs text-muted-foreground">Kontribusi tim IT · 2026</p>
+                <p className="text-sm font-semibold text-foreground">{profile.workplace}</p>
+                <p className="text-xs text-muted-foreground">IT Staff sejak Juni 2023</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Stats */}
+      <section className="mx-auto max-w-6xl px-6">
+        <div className="-mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-card shadow-paper md:grid-cols-4">
+          {profile.stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`p-6 md:p-8 ${i % 2 === 1 ? "border-l border-border" : ""} ${i >= 2 ? "border-t border-border md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}
+            >
+              <p className="font-display text-4xl text-primary md:text-5xl">{s.value}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Skills marquee */}
-      <div className="overflow-hidden border-y border-border bg-card py-4">
+      <div className="mt-16 overflow-hidden border-y border-border bg-card py-4">
         <div className="animate-marquee flex w-max gap-10">
           {[...allSkills, ...allSkills].map((s, i) => (
             <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-xl text-muted-foreground">

@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 
 import teamImg from "@/assets/teamwork-hospital.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { PageHeader } from "@/components/portfolio/PageHeader";
-import { highlights } from "@/data/profile";
+import { highlights, publications } from "@/data/profile";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/sorotan")({
   head: () => ({
     meta: pageMeta(
       "Sorotan — Moh. Denny Setiawan",
-      "Momen penting Moh. Denny Setiawan: akreditasi RSUD Nganjuk dan sertifikat Software Testing dari Great Learning Academy.",
+      "Momen penting Moh. Denny Setiawan: akreditasi RSUD Nganjuk, sertifikat Software Testing, dan publikasi tentang absensi QR Code pada SIAKAD.",
     ),
   }),
   component: HighlightsPage,
@@ -21,7 +21,7 @@ function HighlightsPage() {
   return (
     <>
       <PageHeader eyebrow="Sorotan" title="Momen yang saya banggakan">
-        Cerita singkat dari aktivitas saya di LinkedIn.
+        Cerita dari aktivitas LinkedIn saya, beserta karya tulis yang pernah saya terbitkan.
       </PageHeader>
 
       <section className="mx-auto max-w-6xl space-y-8 px-6 pt-16 md:pt-20">
@@ -70,6 +70,21 @@ function HighlightsPage() {
               >
                 Lihat postingan di LinkedIn <ArrowUpRight className="h-4 w-4" />
               </a>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pt-20">
+        <p className="eyebrow">Publikasi</p>
+        {publications.map((p) => (
+          <article key={p.title} className="mt-5 flex flex-col gap-6 rounded-2xl border border-border bg-card p-8 shadow-paper md:flex-row md:p-10">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-accent-foreground">
+              <FileText className="h-6 w-6" />
+            </span>
+            <div>
+              <h2 className="font-display text-3xl leading-snug text-foreground">{p.title}</h2>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{p.summary}</p>
             </div>
           </article>
         ))}

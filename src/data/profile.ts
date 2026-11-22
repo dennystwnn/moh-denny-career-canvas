@@ -1,18 +1,28 @@
+// Source: user's LinkedIn profile PDF (Nov 2026) + their LinkedIn posts.
 export const profile = {
   name: "Moh. Denny Setiawan",
   shortName: "Denny Setiawan",
-  role: "Healthcare IT",
+  role: "IT Technical Support · IT Consultant",
   headline: "Teknologi yang membuat layanan rumah sakit berjalan lancar.",
   workplace: "RSUD Nganjuk",
-  position: "Staff IT",
-  location: "Nganjuk, Jawa Timur",
+  position: "IT Staff",
+  location: "Bojonegoro, Jawa Timur",
   linkedin: "https://www.linkedin.com/in/moh-dennysetiawan",
+  email: "moh.dennysetiawan0115@gmail.com",
+  phone: "0852-3675-5265",
+  whatsapp: "https://wa.me/6285236755265",
   intro:
-    "Staff IT di RSUD Nganjuk yang mendukung layanan kesehatan lewat teknologi dan IT support, agar dokter, perawat, dan staf bisa fokus melayani pasien.",
+    "Lulusan Teknologi Informasi dengan sekitar 3 tahun pengalaman IT technical support dan solusi, kini IT Staff di RSUD Nganjuk.",
   about: [
-    "Sebagai Staff IT di RSUD Nganjuk, peran saya adalah memastikan teknologi bekerja untuk orang-orang yang merawat pasien. Dari dukungan pengguna sehari-hari hingga kesiapan sistem, saya percaya IT yang baik adalah IT yang tidak terasa — semuanya berjalan lancar.",
-    "Saya terlibat dalam perjalanan akreditasi rumah sakit, sebuah pengalaman yang menegaskan pentingnya kolaborasi, kerja tim, dan perbaikan berkelanjutan dalam menghadirkan layanan kesehatan yang berkualitas dan menjamin keselamatan pasien.",
-    "Saya terus belajar dan berkembang — termasuk memperdalam software testing — karena sistem yang andal dimulai dari kualitas yang diuji dengan baik.",
+    "Saya lulusan Teknik Informatika dengan sekitar 3 tahun pengalaman di bidang IT technical support dan solusi. Saya senang mempelajari teknologi baru dan menerapkannya untuk menjawab tantangan nyata.",
+    "Dengan latar belakang teknis yang kuat dan cara kerja yang kolaboratif, saya ingin terus berkontribusi menghadirkan solusi yang efektif — seperti yang saya lakukan sejak 2023 sebagai IT Staff di RSUD Nganjuk.",
+    "Saya juga terlibat dalam perjalanan akreditasi rumah sakit, pengalaman yang menegaskan pentingnya kolaborasi, kerja tim, dan perbaikan berkelanjutan demi layanan kesehatan yang berkualitas dan keselamatan pasien.",
+  ],
+  stats: [
+    { value: "3,5", label: "Tahun di RSUD Nganjuk" },
+    { value: "4", label: "Sertifikasi" },
+    { value: "1", label: "Publikasi ilmiah" },
+    { value: "4", label: "Bahasa" },
   ],
 };
 
@@ -22,8 +32,8 @@ export const values = [
     text: "Teknologi rumah sakit berhasil saat IT, tenaga medis, dan manajemen bergerak bersama.",
   },
   {
-    title: "Kerja tim",
-    text: "Mendukung rekan di setiap unit agar pekerjaan harian tidak terhambat masalah teknis.",
+    title: "Solusi praktis",
+    text: "Menerapkan teknologi baru untuk menjawab masalah nyata di lapangan, bukan sekadar teori.",
   },
   {
     title: "Perbaikan berkelanjutan",
@@ -36,65 +46,100 @@ export const values = [
 ];
 
 export type Experience = {
-  title: string;
   org: string;
-  period: string;
+  place: string;
+  duration: string;
   kind: string;
   current?: boolean;
+  roles: { title: string; period: string; length: string }[];
   points: string[];
 };
 
 export const experiences: Experience[] = [
   {
-    title: "Staff IT",
     org: "RSUD Nganjuk",
-    period: "Sekarang",
-    kind: "Healthcare IT · IT Support",
+    place: "Nganjuk, Jawa Timur",
+    duration: "3 tahun 6 bulan",
+    kind: "Rumah sakit umum daerah",
     current: true,
+    roles: [
+      { title: "IT Staff", period: "Jan 2026 — Sekarang", length: "11 bulan" },
+      { title: "IT Staff", period: "Jan 2024 — Des 2025", length: "2 tahun" },
+      { title: "IT Staff", period: "Jun 2023 — Des 2023", length: "7 bulan" },
+    ],
     points: [
-      "Memberikan dukungan teknologi dan IT support untuk operasional layanan rumah sakit.",
-      "Berkontribusi dari sisi IT dalam proses akreditasi RSUD Nganjuk.",
-      "Berkolaborasi dengan berbagai unit untuk menjaga kelancaran layanan dan keselamatan pasien.",
+      "Memberikan IT technical support untuk operasional layanan rumah sakit, termasuk dukungan jarak jauh dengan AnyDesk.",
+      "Menangani perangkat keras IT dan penyimpanan data berbasis Synology.",
+      "Berkontribusi dari sisi IT dalam proses akreditasi rumah sakit.",
     ],
   },
   {
-    title: "Pengembangan diri — Software Testing",
-    org: "Great Learning Academy",
-    period: "2024",
-    kind: "Kursus daring · Bersertifikat",
-    points: [
-      "Menyelesaikan kursus “Software Testing Tutorial” untuk memahami dasar pengujian perangkat lunak.",
-    ],
+    org: "Pengadilan Negeri Kediri Kelas 1-B",
+    place: "Kota Kediri, Jawa Timur",
+    duration: "2 bulan",
+    kind: "Instansi pemerintah",
+    roles: [{ title: "Web Programmer", period: "Feb 2020 — Mar 2020", length: "2 bulan" }],
+    points: ["Mengerjakan pemrograman web untuk kebutuhan instansi."],
   },
 ];
+
+export const education = [
+  {
+    school: "Universitas Nusantara PGRI Kediri",
+    degree: "Sarjana (S1) Teknologi Informasi",
+    period: "Sep 2017 — Agu 2021",
+  },
+];
+
+export const topSkills = ["AnyDesk", "Synology", "IT Hardware Support"];
 
 export const skillGroups = [
   {
-    title: "IT Support",
-    items: ["Helpdesk & dukungan pengguna", "Troubleshooting perangkat", "Instalasi & perawatan PC", "Printer & periferal"],
+    title: "IT Technical Support",
+    items: ["IT Hardware Support", "Remote support (AnyDesk)", "Troubleshooting perangkat", "Dukungan pengguna"],
   },
   {
-    title: "Infrastruktur",
-    items: ["Jaringan komputer", "Konektivitas antarunit", "Pemeliharaan sistem", "Pencadangan data"],
+    title: "Infrastruktur & Data",
+    items: ["Synology NAS", "Jaringan komputer", "Dasar AWS Cloud", "Pencadangan data"],
   },
   {
-    title: "Healthcare IT",
-    items: ["Dukungan sistem informasi RS", "Kesiapan akreditasi", "Dokumentasi IT", "Keamanan data pasien"],
+    title: "Pengembangan Web",
+    items: ["Web programming", "Sistem informasi akademik", "QR Code", "Notifikasi WhatsApp"],
   },
   {
-    title: "Kualitas Software",
-    items: ["Software testing", "Pengujian fungsional", "Pelaporan bug", "Uji penerimaan pengguna"],
+    title: "Teknologi Baru",
+    items: ["Dasar Artificial Intelligence", "Software testing", "Cloud computing", "IT consulting"],
   },
 ];
 
-export const softSkills = ["Kolaborasi", "Kerja tim", "Komunikasi", "Pemecahan masalah", "Cepat belajar", "Perbaikan berkelanjutan"];
+export const softSkills = ["Kolaborasi", "Kerja tim", "Pemecahan masalah", "Cepat belajar", "Perbaikan berkelanjutan"];
 
-export const certifications = [
+export const languages = [
+  { name: "Indonesia", level: "Bahasa ibu", score: 5 },
+  { name: "Inggris", level: "Kerja terbatas", score: 3 },
+  { name: "Arab", level: "Kerja terbatas", score: 3 },
+  { name: "Jepang", level: "Dasar", score: 1 },
+];
+
+export type Certification = { title: string; issuer: string; url?: string };
+
+export const certifications: Certification[] = [
+  { title: "Belajar Jaringan Komputer untuk Pemula", issuer: "Jaringan komputer" },
+  { title: "Cloud Practitioner Essentials (Belajar Dasar AWS Cloud)", issuer: "Cloud · AWS" },
+  { title: "Belajar Dasar AI", issuer: "Artificial Intelligence" },
   {
     title: "Software Testing Tutorial",
-    issuer: "Great Learning Academy",
-    year: "2024",
+    issuer: "Great Learning Academy · 2024",
     url: "https://www.linkedin.com/posts/moh-dennysetiawan_software-testing-tutorial-course-completion-activity-7232631713611276288-oJhJ",
+  },
+];
+
+export const publications = [
+  {
+    title:
+      "Penerapan QR Code sebagai Media Absensi yang Didukung WhatsApp sebagai Notifikasi Pembayaran pada SIAKAD",
+    summary:
+      "Memanfaatkan QR Code untuk absensi dan WhatsApp untuk notifikasi pembayaran pada sistem informasi akademik.",
   },
 ];
 

@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Briefcase, MapPin } from "lucide-react";
+import { Briefcase, GraduationCap, MapPin } from "lucide-react";
 
 import teamImg from "@/assets/teamwork-hospital.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { PageHeader } from "@/components/portfolio/PageHeader";
-import { profile, values } from "@/data/profile";
+import { education, profile, values } from "@/data/profile";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/tentang")({
   head: () => ({
     meta: pageMeta(
       "Tentang — Moh. Denny Setiawan",
-      "Kenali Moh. Denny Setiawan, Staff IT RSUD Nganjuk: cara kerja, nilai, dan semangatnya mendukung layanan kesehatan.",
+      "Kenali Moh. Denny Setiawan, lulusan Teknologi Informasi UNP Kediri dan IT Staff RSUD Nganjuk: cara kerja dan nilai yang ia pegang.",
     ),
   }),
   component: About,
@@ -34,7 +34,7 @@ function About() {
               {p}
             </p>
           ))}
-          <dl className="grid grid-cols-2 gap-4 border-t border-rule pt-6">
+          <dl className="grid gap-5 border-t border-rule pt-6 sm:grid-cols-2">
             <div>
               <dt className="eyebrow flex items-center gap-1.5"><Briefcase className="h-3.5 w-3.5" /> Posisi</dt>
               <dd className="mt-1.5 font-medium text-foreground">{profile.position}, {profile.workplace}</dd>
@@ -43,6 +43,13 @@ function About() {
               <dt className="eyebrow flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> Lokasi</dt>
               <dd className="mt-1.5 font-medium text-foreground">{profile.location}</dd>
             </div>
+            {education.map((ed) => (
+              <div key={ed.school} className="sm:col-span-2">
+                <dt className="eyebrow flex items-center gap-1.5"><GraduationCap className="h-3.5 w-3.5" /> Pendidikan</dt>
+                <dd className="mt-1.5 font-medium text-foreground">{ed.degree}</dd>
+                <dd className="text-sm text-muted-foreground">{ed.school} · {ed.period}</dd>
+              </div>
+            ))}
           </dl>
         </div>
         <div className="overflow-hidden rounded-2xl border border-border shadow-lift">

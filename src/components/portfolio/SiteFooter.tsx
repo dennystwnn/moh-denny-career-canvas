@@ -25,14 +25,28 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="eyebrow text-ink-muted">Terhubung</p>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 text-sm text-ink-foreground/80 hover:text-ink-foreground"
-          >
-            LinkedIn <ArrowUpRight className="h-4 w-4" />
-          </a>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <a href={`mailto:${profile.email}`} className="break-all text-ink-foreground/80 hover:text-ink-foreground">
+                {profile.email}
+              </a>
+            </li>
+            <li>
+              <a href={profile.whatsapp} target="_blank" rel="noreferrer" className="text-ink-foreground/80 hover:text-ink-foreground">
+                WhatsApp {profile.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-ink-foreground/80 hover:text-ink-foreground"
+              >
+                LinkedIn <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-ink-line">
