@@ -41,7 +41,7 @@ function HighlightsPage() {
                 loading="lazy"
               />
             ) : (
-              <div className="flex min-h-64 flex-col justify-between bg-ink p-8 text-ink-foreground">
+              <div className="flex min-h-64 flex-col justify-between bg-ink-glow p-8 text-ink-foreground">
                 <p className="eyebrow text-ink-muted">Sertifikat</p>
                 <p className="font-display text-4xl leading-tight">Software Testing Tutorial</p>
                 <p className="text-sm text-brass">Great Learning Academy</p>

@@ -30,7 +30,7 @@ function SkillsPage() {
         <p className="eyebrow flex items-center gap-1.5"><Star className="h-3.5 w-3.5 text-brass" /> Keahlian teratas</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {topSkills.map((s, i) => (
-            <div key={s} className="rounded-xl bg-primary p-6 text-primary-foreground">
+            <div key={s} className="rounded-xl bg-gradient-primary p-6 shadow-glow text-primary-foreground">
               <p className="font-mono text-xs text-primary-foreground/60">0{i + 1}</p>
               <p className="mt-3 font-display text-3xl">{s}</p>
             </div>

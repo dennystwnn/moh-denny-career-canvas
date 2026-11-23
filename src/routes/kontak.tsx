@@ -29,7 +29,7 @@ function ContactPage() {
       </PageHeader>
 
       <section className="mx-auto grid max-w-6xl gap-6 px-6 pt-16 md:grid-cols-[1.3fr_1fr] md:pt-20">
-        <div className="relative overflow-hidden rounded-2xl bg-primary p-10 text-primary-foreground md:p-12">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-primary p-10 shadow-glow text-primary-foreground md:p-12">
           <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full border border-primary-foreground/20" />
           <Mail className="h-10 w-10" />
           <h2 className="mt-8 font-display text-4xl leading-tight">Kirim email kepada saya</h2>

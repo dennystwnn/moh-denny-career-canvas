@@ -5,7 +5,7 @@ import { navItems, profile } from "@/data/profile";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-ink text-ink-foreground">
+    <footer className="mt-24 bg-ink-glow text-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <p className="font-display text-3xl leading-tight">{profile.name}</p>

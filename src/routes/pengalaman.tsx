@@ -83,7 +83,7 @@ function ExperiencePage() {
         {education.map((ed) => (
           <div
             key={ed.school}
-            className="mt-5 flex flex-col gap-5 rounded-2xl bg-ink p-8 text-ink-foreground sm:flex-row sm:items-center md:p-10"
+            className="mt-5 flex flex-col gap-5 rounded-2xl bg-ink-glow p-8 text-ink-foreground sm:flex-row sm:items-center md:p-10"
           >
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-ink-line text-brass">
               <GraduationCap className="h-6 w-6" />

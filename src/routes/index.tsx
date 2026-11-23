@@ -42,7 +42,7 @@ function Index() {
             <h1 className="animate-rise mt-5 font-display text-5xl leading-[1.02] tracking-tight text-foreground md:text-7xl [animation-delay:80ms]">
               {profile.name}
             </h1>
-            <p className="animate-rise mt-4 font-display text-2xl italic leading-snug text-primary md:text-3xl [animation-delay:140ms]">
+            <p className="animate-rise mt-4 text-gradient font-display text-2xl font-semibold leading-snug md:text-3xl [animation-delay:140ms]">
               {profile.role}
             </p>
             <p className="animate-rise mt-5 max-w-lg leading-relaxed text-muted-foreground [animation-delay:200ms]">
@@ -93,7 +93,7 @@ function Index() {
               key={s.label}
               className={`p-6 md:p-8 ${i % 2 === 1 ? "border-l border-border" : ""} ${i >= 2 ? "border-t border-border md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}
             >
-              <p className="font-display text-4xl text-primary md:text-5xl">{s.value}</p>
+              <p className="text-gradient font-display text-4xl font-semibold md:text-5xl">{s.value}</p>
               <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
             </div>
           ))}
@@ -138,7 +138,7 @@ function Index() {
 
       {/* Values band */}
       <section className="mx-auto mt-24 max-w-6xl px-6">
-        <div className="rounded-2xl bg-ink px-8 py-12 text-ink-foreground md:px-12 md:py-14">
+        <div className="rounded-2xl bg-ink-glow px-8 py-12 text-ink-foreground md:px-12 md:py-14">
           <p className="eyebrow text-ink-muted">Nilai yang saya pegang</p>
           <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
