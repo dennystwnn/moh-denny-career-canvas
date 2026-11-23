@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Award, Code2, Lightbulb, MonitorCog, Server, Star } from "lucide-react";
+import { Award, Cloud, Cpu, HardDrive, Headset, MonitorCog, Network, Star } from "lucide-react";
 
 import { ContactCta } from "@/components/portfolio/ContactCta";
+import { DocumentCard } from "@/components/portfolio/DocumentCard";
 import { PageHeader } from "@/components/portfolio/PageHeader";
 import { certifications, languages, skillGroups, softSkills, topSkills } from "@/data/profile";
 import { pageMeta } from "@/lib/seo";
@@ -10,13 +11,13 @@ export const Route = createFileRoute("/keahlian")({
   head: () => ({
     meta: pageMeta(
       "Keahlian — Moh. Denny Setiawan",
-      "Keahlian Moh. Denny Setiawan: AnyDesk, Synology, IT hardware support, jaringan, dasar AWS Cloud & AI, serta kemampuan 4 bahasa.",
+      "Keahlian Moh. Denny Setiawan: jaringan, Windows & Linux, NAS Synology, hardware, remote support, plus 5 sertifikasi yang bisa dilihat dokumennya.",
     ),
   }),
   component: SkillsPage,
 });
 
-const icons = [MonitorCog, Server, Code2, Lightbulb];
+const icons = [Network, MonitorCog, HardDrive, Cpu, Headset, Cloud];
 
 function SkillsPage() {
   return (
@@ -66,35 +67,20 @@ function SkillsPage() {
       <section className="mx-auto max-w-6xl px-6 pt-20">
         <p className="eyebrow">Sertifikasi</p>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {certifications.map((c) => {
-            const body = (
-              <>
+          {certifications.map((c) => (
+            <DocumentCard key={c.title} url={c.url} className="flex-col p-6">
+              <div className="flex items-start gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-brass">
                   <Award className="h-5 w-5" />
                 </span>
                 <div className="flex-1">
                   <h3 className="font-semibold leading-snug text-foreground">{c.title}</h3>
                   <p className="mt-0.5 text-sm text-muted-foreground">{c.issuer}</p>
+                  {c.period && <p className="mt-1 font-mono text-xs text-muted-foreground">Berlaku {c.period}</p>}
                 </div>
-                {c.url && <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-primary" />}
-              </>
-            );
-            return c.url ? (
-              <a
-                key={c.title}
-                href={c.url}
-                target="_blank"
-                rel="noreferrer"
-                className="card-lift group flex items-center gap-4 rounded-xl border border-border bg-card p-5"
-              >
-                {body}
-              </a>
-            ) : (
-              <div key={c.title} className="card-lift flex items-center gap-4 rounded-xl border border-border bg-card p-5">
-                {body}
               </div>
-            );
-          })}
+            </DocumentCard>
+          ))}
         </div>
       </section>
 

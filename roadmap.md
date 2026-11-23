@@ -3,3 +3,4 @@
 - [x] Multi-halaman, lebih menarik, isi sesuai profil LinkedIn asli (moh-dennysetiawan: tim IT rumah sakit)
 - [x] Ganti isi dengan data persis dari PDF profil
 - [x] Nama rumah sakit & jabatan (RSUD Nganjuk, Staff IT)
+- [x] Lengkapi dari Resume PDF; sertifikasi & publikasi bisa diklik ke dokumen asli

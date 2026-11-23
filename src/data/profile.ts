@@ -1,4 +1,4 @@
-// Source: user's LinkedIn profile PDF (Nov 2026) + their LinkedIn posts.
+// Source: user's Resume PDF + LinkedIn profile PDF (Nov 2026) + their LinkedIn posts.
 export const profile = {
   name: "Moh. Denny Setiawan",
   shortName: "Denny Setiawan",
@@ -6,21 +6,21 @@ export const profile = {
   headline: "Teknologi yang membuat layanan rumah sakit berjalan lancar.",
   workplace: "RSUD Nganjuk",
   position: "IT Staff",
-  location: "Bojonegoro, Jawa Timur",
+  location: "Madiun, Jawa Timur",
   linkedin: "https://www.linkedin.com/in/moh-dennysetiawan",
   email: "moh.dennysetiawan0115@gmail.com",
   phone: "0852-3675-5265",
   whatsapp: "https://wa.me/6285236755265",
   intro:
-    "Lulusan Teknologi Informasi dengan sekitar 3 tahun pengalaman IT technical support dan solusi, kini IT Staff di RSUD Nganjuk.",
+    "Sarjana Teknik Informatika dengan lebih dari 3 tahun pengalaman dukungan teknis IT, troubleshooting jaringan, dan administrasi sistem — kini IT Staff di RSUD Nganjuk.",
   about: [
-    "Saya lulusan Teknik Informatika dengan sekitar 3 tahun pengalaman di bidang IT technical support dan solusi. Saya senang mempelajari teknologi baru dan menerapkannya untuk menjawab tantangan nyata.",
-    "Dengan latar belakang teknis yang kuat dan cara kerja yang kolaboratif, saya ingin terus berkontribusi menghadirkan solusi yang efektif — seperti yang saya lakukan sejak 2023 sebagai IT Staff di RSUD Nganjuk.",
+    "Saya Sarjana Teknik Informatika dengan pengalaman lebih dari 3 tahun dalam dukungan teknis IT, troubleshooting jaringan, dan administrasi sistem. Saya terbiasa menangani masalah hardware, software, dan jaringan, memberikan dukungan kepada pengguna, serta berkoordinasi dengan tim pengembang.",
+    "Saya berkomitmen untuk terus mengembangkan keterampilan teknis dan siap berkontribusi menyediakan solusi IT yang stabil dan efisien — seperti yang saya lakukan sejak 2023 sebagai IT Staff di RSUD Nganjuk.",
     "Saya juga terlibat dalam perjalanan akreditasi rumah sakit, pengalaman yang menegaskan pentingnya kolaborasi, kerja tim, dan perbaikan berkelanjutan demi layanan kesehatan yang berkualitas dan keselamatan pasien.",
   ],
   stats: [
     { value: "3,5", label: "Tahun di RSUD Nganjuk" },
-    { value: "4", label: "Sertifikasi" },
+    { value: "5", label: "Sertifikasi" },
     { value: "1", label: "Publikasi ilmiah" },
     { value: "4", label: "Bahasa" },
   ],
@@ -51,6 +51,8 @@ export type Experience = {
   duration: string;
   kind: string;
   current?: boolean;
+  /** Perusahaan penyalur/kontrak, bila ada. */
+  employers?: string[];
   roles: { title: string; period: string; length: string }[];
   points: string[];
 };
@@ -60,16 +62,22 @@ export const experiences: Experience[] = [
     org: "RSUD Nganjuk",
     place: "Nganjuk, Jawa Timur",
     duration: "3 tahun 6 bulan",
-    kind: "Rumah sakit umum daerah",
+    kind: "Rumah sakit umum daerah · Kontrak",
     current: true,
+    employers: ["PT. Mitra Sentral Usaha", "PT. Qiprah Multi Service", "PT. Kanaka Wiryu Mandiri"],
     roles: [
       { title: "IT Staff", period: "Jan 2026 — Sekarang", length: "11 bulan" },
       { title: "IT Staff", period: "Jan 2024 — Des 2025", length: "2 tahun" },
       { title: "IT Staff", period: "Jun 2023 — Des 2023", length: "7 bulan" },
     ],
     points: [
-      "Memberikan IT technical support untuk operasional layanan rumah sakit, termasuk dukungan jarak jauh dengan AnyDesk.",
-      "Menangani perangkat keras IT dan penyimpanan data berbasis Synology.",
+      "Melakukan troubleshooting dan perbaikan masalah jaringan (Wi-Fi, DNS, IP addressing).",
+      "Menginstalasi, meng-update, dan memelihara sistem operasi Windows dan Linux.",
+      "Melakukan perawatan dan upgrade hardware komputer serta perangkat pendukung (printer, scanner).",
+      "Memberikan dukungan remote menggunakan AnyDesk untuk pengguna internal.",
+      "Mengelola sistem helpdesk dan ticketing menggunakan Notion untuk pelacakan permintaan dan masalah IT.",
+      "Melaporkan bug dan permintaan pengguna terkait aplikasi SIMRS kepada tim pengembang.",
+      "Mengelola inventaris perangkat IT dan dokumentasi teknis.",
       "Berkontribusi dari sisi IT dalam proses akreditasi rumah sakit.",
     ],
   },
@@ -77,17 +85,18 @@ export const experiences: Experience[] = [
     org: "Pengadilan Negeri Kediri Kelas 1-B",
     place: "Kota Kediri, Jawa Timur",
     duration: "2 bulan",
-    kind: "Instansi pemerintah",
-    roles: [{ title: "Web Programmer", period: "Feb 2020 — Mar 2020", length: "2 bulan" }],
-    points: ["Mengerjakan pemrograman web untuk kebutuhan instansi."],
+    kind: "Instansi pemerintah · Magang",
+    roles: [{ title: "Web Developer (Magang)", period: "Feb 2020 — Mar 2020", length: "2 bulan" }],
+    points: ["Mengembangkan aplikasi antrian pelayanan berbasis web untuk mendukung efisiensi pelayanan publik."],
   },
 ];
 
 export const education = [
   {
     school: "Universitas Nusantara PGRI Kediri",
-    degree: "Sarjana (S1) Teknologi Informasi",
+    degree: "S1 Teknik Informatika · S.Kom.",
     period: "Sep 2017 — Agu 2021",
+    gpa: "3,54",
   },
 ];
 
@@ -95,24 +104,38 @@ export const topSkills = ["AnyDesk", "Synology", "IT Hardware Support"];
 
 export const skillGroups = [
   {
-    title: "IT Technical Support",
-    items: ["IT Hardware Support", "Remote support (AnyDesk)", "Troubleshooting perangkat", "Dukungan pengguna"],
+    title: "Jaringan",
+    items: ["Troubleshooting Wi-Fi", "DNS & TCP/IP", "IP addressing", "Manajemen jaringan dasar"],
   },
   {
-    title: "Infrastruktur & Data",
-    items: ["Synology NAS", "Jaringan komputer", "Dasar AWS Cloud", "Pencadangan data"],
+    title: "Sistem",
+    items: ["Administrasi Windows", "Administrasi Linux", "Dasar Active Directory", "Instalasi & update OS"],
   },
   {
-    title: "Pengembangan Web",
-    items: ["Web programming", "Sistem informasi akademik", "QR Code", "Notifikasi WhatsApp"],
+    title: "Storage",
+    items: ["NAS Synology", "Sharing folder", "Backup data", "Pengaturan quota"],
   },
   {
-    title: "Teknologi Baru",
-    items: ["Dasar Artificial Intelligence", "Software testing", "Cloud computing", "IT consulting"],
+    title: "Hardware",
+    items: ["Perbaikan komputer", "Printer & scanner", "Upgrade komponen", "Inventaris perangkat IT"],
+  },
+  {
+    title: "Dukungan Pengguna",
+    items: ["Remote support (AnyDesk/TeamViewer)", "Helpdesk & ticketing (Notion)", "Pelaporan bug SIMRS", "Dokumentasi teknis"],
+  },
+  {
+    title: "Cloud, DevOps & Web",
+    items: ["Dasar AWS Cloud", "Dasar DevOps", "Software testing", "Aplikasi web antrian"],
   },
 ];
 
-export const softSkills = ["Kolaborasi", "Kerja tim", "Pemecahan masalah", "Cepat belajar", "Perbaikan berkelanjutan"];
+export const softSkills = [
+  "Komunikasi efektif",
+  "Manajemen waktu",
+  "Pemecahan masalah analitis",
+  "Kerja tim & kolaborasi",
+  "Adaptabilitas & cepat belajar",
+];
 
 export const languages = [
   { name: "Indonesia", level: "Bahasa ibu", score: 5 },
@@ -121,25 +144,54 @@ export const languages = [
   { name: "Jepang", level: "Dasar", score: 1 },
 ];
 
-export type Certification = { title: string; issuer: string; url?: string };
+// ─── Dokumen asli ────────────────────────────────────────────────────────────
+// Isi `url` dengan tautan dokumen asli (mis. Google Drive, Dicoding, PDF).
+// Selama `url` masih kosong (""), kartu tampil dengan label "Tautan segera hadir".
+
+export type Certification = { title: string; issuer: string; period?: string; url: string };
 
 export const certifications: Certification[] = [
-  { title: "Belajar Jaringan Komputer untuk Pemula", issuer: "Jaringan komputer" },
-  { title: "Cloud Practitioner Essentials (Belajar Dasar AWS Cloud)", issuer: "Cloud · AWS" },
-  { title: "Belajar Dasar AI", issuer: "Artificial Intelligence" },
+  {
+    title: "Belajar Jaringan Komputer untuk Pemula",
+    issuer: "Dicoding Indonesia",
+    period: "Okt 2024 — Okt 2027",
+    url: "", // TODO: tempel link sertifikat di sini
+  },
+  {
+    title: "Cloud Practitioner Essentials (Belajar Dasar AWS Cloud)",
+    issuer: "Dicoding Indonesia",
+    period: "Okt 2024 — Okt 2027",
+    url: "", // TODO: tempel link sertifikat di sini
+  },
+  {
+    title: "Belajar Dasar-Dasar DevOps",
+    issuer: "Dicoding Indonesia",
+    period: "Sep 2024 — Sep 2027",
+    url: "", // TODO: tempel link sertifikat di sini
+  },
+  {
+    title: "Belajar Dasar AI",
+    issuer: "Artificial Intelligence",
+    url: "", // TODO: tempel link sertifikat di sini
+  },
   {
     title: "Software Testing Tutorial",
-    issuer: "Great Learning Academy · 2024",
+    issuer: "Great Learning Academy",
+    period: "2024",
+    // Sementara mengarah ke postingan LinkedIn berisi sertifikat; ganti bila perlu.
     url: "https://www.linkedin.com/posts/moh-dennysetiawan_software-testing-tutorial-course-completion-activity-7232631713611276288-oJhJ",
   },
 ];
 
-export const publications = [
+export type Publication = { title: string; summary: string; url: string };
+
+export const publications: Publication[] = [
   {
     title:
       "Penerapan QR Code sebagai Media Absensi yang Didukung WhatsApp sebagai Notifikasi Pembayaran pada SIAKAD",
     summary:
       "Memanfaatkan QR Code untuk absensi dan WhatsApp untuk notifikasi pembayaran pada sistem informasi akademik.",
+    url: "", // TODO: tempel link publikasi (jurnal/PDF) di sini
   },
 ];
 

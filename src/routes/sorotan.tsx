@@ -3,6 +3,7 @@ import { ArrowUpRight, FileText } from "lucide-react";
 
 import teamImg from "@/assets/teamwork-hospital.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
+import { DocumentCard } from "@/components/portfolio/DocumentCard";
 import { PageHeader } from "@/components/portfolio/PageHeader";
 import { highlights, publications } from "@/data/profile";
 import { pageMeta } from "@/lib/seo";
@@ -78,15 +79,17 @@ function HighlightsPage() {
       <section className="mx-auto max-w-6xl px-6 pt-20">
         <p className="eyebrow">Publikasi</p>
         {publications.map((p) => (
-          <article key={p.title} className="mt-5 flex flex-col gap-6 rounded-2xl border border-border bg-card p-8 shadow-paper md:flex-row md:p-10">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-accent-foreground">
-              <FileText className="h-6 w-6" />
-            </span>
-            <div>
-              <h2 className="font-display text-3xl leading-snug text-foreground">{p.title}</h2>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{p.summary}</p>
+          <DocumentCard key={p.title} url={p.url} className="mt-5 flex-col rounded-2xl p-8 shadow-paper md:p-10">
+            <div className="flex flex-col gap-6 md:flex-row">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-accent-foreground">
+                <FileText className="h-6 w-6" />
+              </span>
+              <div>
+                <h2 className="font-display text-3xl leading-snug text-foreground">{p.title}</h2>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{p.summary}</p>
+              </div>
             </div>
-          </article>
+          </DocumentCard>
         ))}
       </section>
 

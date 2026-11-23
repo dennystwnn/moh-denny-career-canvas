@@ -11,7 +11,7 @@ export const Route = createFileRoute("/tentang")({
   head: () => ({
     meta: pageMeta(
       "Tentang — Moh. Denny Setiawan",
-      "Kenali Moh. Denny Setiawan, lulusan Teknologi Informasi UNP Kediri dan IT Staff RSUD Nganjuk: cara kerja dan nilai yang ia pegang.",
+      "Kenali Moh. Denny Setiawan, lulusan Teknik Informatika UNP Kediri dan IT Staff RSUD Nganjuk: cara kerja dan nilai yang ia pegang.",
     ),
   }),
   component: About,

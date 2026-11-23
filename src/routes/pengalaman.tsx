@@ -10,7 +10,7 @@ export const Route = createFileRoute("/pengalaman")({
   head: () => ({
     meta: pageMeta(
       "Pengalaman — Moh. Denny Setiawan",
-      "Pengalaman Moh. Denny Setiawan: 3,5 tahun sebagai IT Staff RSUD Nganjuk, Web Programmer di PN Kediri, dan pendidikan S1 Teknologi Informasi.",
+      "Pengalaman Moh. Denny Setiawan: 3,5 tahun sebagai IT Staff RSUD Nganjuk, Web Developer magang di PN Kediri, dan pendidikan S1 Teknik Informatika.",
     ),
   }),
   component: ExperiencePage,
@@ -45,6 +45,13 @@ function ExperiencePage() {
                 <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
                   <MapPin className="h-3.5 w-3.5 text-brass" /> {e.place} · {e.kind}
                 </p>
+
+                {e.employers && (
+                  <p className="mt-3 text-sm text-foreground/75">
+                    <span className="text-muted-foreground">Melalui: </span>
+                    {e.employers.join(" · ")}
+                  </p>
+                )}
 
                 <ul className="mt-6 divide-y divide-border rounded-lg border border-border">
                   {e.roles.map((r) => (
@@ -84,6 +91,7 @@ function ExperiencePage() {
             <div className="flex-1">
               <h2 className="font-display text-3xl">{ed.school}</h2>
               <p className="mt-1 text-ink-muted">{ed.degree}</p>
+              <p className="mt-1 font-mono text-xs text-ink-muted">IPK {ed.gpa}</p>
             </div>
             <p className="font-mono text-xs text-brass">{ed.period}</p>
           </div>
