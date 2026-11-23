@@ -155,7 +155,7 @@ export const certifications: Certification[] = [
     title: "Belajar Jaringan Komputer untuk Pemula",
     issuer: "Dicoding Indonesia",
     period: "Okt 2024 — Okt 2027",
-    url: "", // TODO: tempel link sertifikat di sini
+    url: "https://www.dicoding.com/certificates/0LZ04GNRNP65", // TODO: tempel link sertifikat di sini
   },
   {
     title: "Cloud Practitioner Essentials (Belajar Dasar AWS Cloud)",
@@ -167,7 +167,7 @@ export const certifications: Certification[] = [
     title: "Belajar Dasar-Dasar DevOps",
     issuer: "Dicoding Indonesia",
     period: "Sep 2024 — Sep 2027",
-    url: "", // TODO: tempel link sertifikat di sini
+    url: "https://www.dicoding.com/certificates/4EXG7E95QPRL", // TODO: tempel link sertifikat di sini
   },
   {
     title: "Belajar Dasar AI",
@@ -191,7 +191,7 @@ export const publications: Publication[] = [
       "Penerapan QR Code sebagai Media Absensi yang Didukung WhatsApp sebagai Notifikasi Pembayaran pada SIAKAD",
     summary:
       "Memanfaatkan QR Code untuk absensi dan WhatsApp untuk notifikasi pembayaran pada sistem informasi akademik.",
-    url: "", // TODO: tempel link publikasi (jurnal/PDF) di sini
+    url: "https://jurnalteknik.unisla.ac.id/index.php/informatika/article/view/619", // TODO: tempel link publikasi (jurnal/PDF) di sini
   },
 ];
 
