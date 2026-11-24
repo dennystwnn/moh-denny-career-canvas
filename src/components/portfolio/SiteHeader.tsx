@@ -14,7 +14,7 @@ export function SiteHeader() {
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary font-display text-sm font-semibold text-primary-foreground">
             DS
           </span>
-          <span className="font-display text-lg text-foreground">{profile.shortName}</span>
+          <span className="animate-flicker font-display text-lg uppercase tracking-wide text-foreground">{profile.shortName}</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
           {navItems.map((n) => (

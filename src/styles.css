@@ -30,13 +30,14 @@
  */
 
 @theme inline {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Exo 2", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 2px);
+  --radius-2xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -53,6 +54,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-brass: var(--brass);
+  --color-neon-pink: var(--neon-pink);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -70,43 +72,44 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  /* Cool clinical white, cobalt signal color, coral accent, deep navy ink */
-  --background: oklch(0.985 0.005 250);
-  --foreground: oklch(0.22 0.04 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.04 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 265);
-  --primary: oklch(0.52 0.2 264);
-  --primary-glow: oklch(0.66 0.17 240);
-  --primary-foreground: oklch(0.99 0.005 250);
-  --primary-soft: oklch(0.94 0.035 264);
-  --secondary: oklch(0.96 0.012 255);
-  --secondary-foreground: oklch(0.26 0.05 265);
-  --muted: oklch(0.96 0.012 255);
-  --muted-foreground: oklch(0.5 0.03 260);
-  --accent: oklch(0.94 0.035 264);
-  --accent-foreground: oklch(0.4 0.17 264);
-  --brass: oklch(0.7 0.16 38);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.99 0.005 250);
-  --border: oklch(0.91 0.015 255);
-  --rule: oklch(0.85 0.02 255);
-  --input: oklch(0.91 0.015 255);
-  --ring: oklch(0.52 0.2 264);
-  --ink: oklch(0.24 0.07 268);
-  --ink-foreground: oklch(0.97 0.01 250);
-  --ink-muted: oklch(0.76 0.04 260);
-  --ink-line: oklch(0.34 0.07 268);
-  --gradient-primary: linear-gradient(120deg, var(--primary), var(--primary-glow) 60%, var(--brass));
-  --gradient-hero: radial-gradient(55rem 30rem at 90% -10%, oklch(0.88 0.08 255 / 75%), transparent 60%),
-    radial-gradient(40rem 26rem at -5% 105%, oklch(0.92 0.06 40 / 65%), transparent 60%);
-  --gradient-ink: radial-gradient(40rem 20rem at 100% 0%, oklch(0.45 0.16 264 / 60%), transparent 70%),
-    radial-gradient(30rem 18rem at 0% 100%, oklch(0.55 0.15 38 / 30%), transparent 70%);
-  --shadow-lift: 0 2px 0 oklch(0.22 0.04 265 / 4%), 0 24px 48px -24px oklch(0.45 0.18 264 / 40%);
-  --shadow-paper: 0 1px 0 oklch(0.22 0.04 265 / 4%), 0 12px 32px -18px oklch(0.3 0.08 265 / 25%);
-  --shadow-glow: 0 10px 30px -10px oklch(0.52 0.2 264 / 55%);
+  --radius: 0.25rem;
+  /* Cyberpunk night city: deep violet-black, neon cyan signal, hot magenta, warning yellow */
+  --background: oklch(0.14 0.035 285);
+  --foreground: oklch(0.95 0.02 250);
+  --card: oklch(0.18 0.045 288);
+  --card-foreground: oklch(0.95 0.02 250);
+  --popover: oklch(0.18 0.045 288);
+  --popover-foreground: oklch(0.95 0.02 250);
+  --primary: oklch(0.86 0.15 195);
+  --primary-glow: oklch(0.68 0.27 350);
+  --primary-foreground: oklch(0.14 0.035 285);
+  --primary-soft: oklch(0.3 0.08 205);
+  --neon-pink: oklch(0.68 0.27 350);
+  --secondary: oklch(0.24 0.06 290);
+  --secondary-foreground: oklch(0.95 0.02 250);
+  --muted: oklch(0.22 0.05 288);
+  --muted-foreground: oklch(0.72 0.05 270);
+  --accent: oklch(0.3 0.08 205);
+  --accent-foreground: oklch(0.9 0.12 195);
+  --brass: oklch(0.9 0.18 105);
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0.01 250);
+  --border: oklch(0.32 0.08 295);
+  --rule: oklch(0.4 0.1 300);
+  --input: oklch(0.32 0.08 295);
+  --ring: oklch(0.86 0.15 195);
+  --ink: oklch(0.11 0.03 285);
+  --ink-foreground: oklch(0.95 0.02 250);
+  --ink-muted: oklch(0.72 0.05 270);
+  --ink-line: oklch(0.3 0.08 295);
+  --gradient-primary: linear-gradient(110deg, var(--primary), var(--neon-pink));
+  --gradient-hero: radial-gradient(50rem 28rem at 90% -10%, oklch(0.68 0.27 350 / 35%), transparent 60%),
+    radial-gradient(45rem 26rem at -5% 100%, oklch(0.86 0.15 195 / 22%), transparent 60%);
+  --gradient-ink: radial-gradient(40rem 20rem at 100% 0%, oklch(0.68 0.27 350 / 25%), transparent 70%),
+    radial-gradient(30rem 18rem at 0% 100%, oklch(0.86 0.15 195 / 18%), transparent 70%);
+  --shadow-lift: 0 0 0 1px oklch(0.86 0.15 195 / 60%), 0 0 28px -4px oklch(0.86 0.15 195 / 45%);
+  --shadow-paper: 0 0 0 1px oklch(0.68 0.27 350 / 25%), 0 18px 40px -20px oklch(0.68 0.27 350 / 45%);
+  --shadow-glow: 0 0 24px -4px oklch(0.68 0.27 350 / 70%), 0 0 12px -6px oklch(0.86 0.15 195 / 80%);
 }
 
 @layer base {
@@ -115,29 +118,41 @@
   }
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      oklch(1 0 0 / 1.5%) 3px,
+      oklch(1 0 0 / 1.5%) 4px
+    );
   }
   .font-display {
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
   ::selection {
-    background: var(--primary-soft);
-    color: var(--accent-foreground);
+    background: var(--neon-pink);
+    color: var(--primary-foreground);
   }
 }
 
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted-foreground);
+  color: var(--primary);
+  &::before {
+    content: "// ";
+    color: var(--neon-pink);
+  }
 }
 
 @keyframes rise {
@@ -149,11 +164,13 @@
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Neon perspective-free grid behind page headers */
 @utility bg-hero {
-  background-image: linear-gradient(to bottom, transparent 70%, var(--background)),
-    radial-gradient(circle at 1px 1px, oklch(0.52 0.2 264 / 14%) 1px, transparent 0),
+  background-image: linear-gradient(to bottom, transparent 65%, var(--background)),
+    linear-gradient(oklch(0.86 0.15 195 / 9%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.86 0.15 195 / 9%) 1px, transparent 1px),
     var(--gradient-hero);
-  background-size: auto, 22px 22px, auto;
+  background-size: auto, 44px 44px, 44px 44px, auto;
 }
 
 @utility bg-ink-glow {
@@ -172,18 +189,32 @@
   color: transparent;
 }
 
+@utility text-neon {
+  text-shadow: 0 0 18px oklch(0.86 0.15 195 / 45%), 0 0 2px oklch(0.86 0.15 195 / 60%);
+}
+
+/* Angled "cut corner" shape typical of cyberpunk UI */
+@utility cyber-cut {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
 @utility nav-link {
-  border-radius: 999px;
+  border-radius: var(--radius);
   padding: 0.4rem 0.85rem;
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted-foreground);
-  transition: color 0.2s, background-color 0.2s;
+  border: 1px solid transparent;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
   &:hover {
-    color: var(--foreground);
+    color: var(--primary);
   }
   &[data-active="true"] {
-    background-color: var(--primary-soft);
-    color: var(--accent-foreground);
+    color: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 14px -4px var(--primary);
   }
 }
 
@@ -205,6 +236,15 @@
   animation: marquee 40s linear infinite;
 }
 
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 54%, 56%, 100% { opacity: 1; }
+  20%, 22%, 55% { opacity: 0.55; }
+}
+
+@utility animate-flicker {
+  animation: flicker 4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-rise { animation: none; }
+  .animate-marquee, .animate-rise, .animate-flicker { animation: none; }
 }

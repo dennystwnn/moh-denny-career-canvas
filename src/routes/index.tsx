@@ -39,7 +39,7 @@ function Index() {
               </span>
               {profile.position} · {profile.workplace}
             </p>
-            <h1 className="animate-rise mt-5 font-display text-5xl leading-[1.02] tracking-tight text-foreground md:text-7xl [animation-delay:80ms]">
+            <h1 className="animate-rise mt-5 font-display text-5xl leading-[1.02] tracking-tight text-foreground text-neon md:text-7xl [animation-delay:80ms]">
               {profile.name}
             </h1>
             <p className="animate-rise mt-4 text-gradient font-display text-2xl font-semibold leading-snug md:text-3xl [animation-delay:140ms]">
@@ -63,7 +63,7 @@ function Index() {
           </div>
 
           <div className="animate-rise relative [animation-delay:200ms]">
-            <div className="overflow-hidden rounded-2xl border border-border shadow-lift">
+            <div className="cyber-cut overflow-hidden border border-primary shadow-lift">
               <img
                 src={heroImg}
                 alt="Ruang kerja tim IT rumah sakit dengan layar pemantauan jaringan"
@@ -104,9 +104,9 @@ function Index() {
       <div className="mt-16 overflow-hidden border-y border-border bg-card py-4">
         <div className="animate-marquee flex w-max gap-10">
           {[...allSkills, ...allSkills].map((s, i) => (
-            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-xl text-muted-foreground">
+            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-mono text-lg uppercase tracking-wider text-muted-foreground">
               {s}
-              <span className="h-1.5 w-1.5 rounded-full bg-brass" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-neon-pink" />
             </span>
           ))}
         </div>

@@ -13,7 +13,7 @@ export function PageHeader({
     <section className="relative overflow-hidden border-b border-border bg-hero">
       <div className="mx-auto max-w-6xl px-6 pb-14 pt-16 md:pb-20 md:pt-24">
         <p className="eyebrow animate-rise">{eyebrow}</p>
-        <h1 className="animate-rise mt-4 max-w-3xl font-display text-5xl leading-[1.05] tracking-tight text-foreground md:text-6xl [animation-delay:80ms]">
+        <h1 className="animate-rise mt-4 max-w-3xl font-display text-5xl leading-[1.05] tracking-tight text-foreground text-neon md:text-6xl [animation-delay:80ms]">
           {title}
         </h1>
         {children && (
