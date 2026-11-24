@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Briefcase, GraduationCap, MapPin } from "lucide-react";
 
-import teamImg from "@/assets/teamwork-hospital.jpg";
+import teamImg from "@/assets/teamwork-3d.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { PageHeader } from "@/components/portfolio/PageHeader";
 import { education, profile, values } from "@/data/profile";
@@ -52,13 +52,13 @@ function About() {
             ))}
           </dl>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-border shadow-lift">
+        <div className="tilt-3d self-start overflow-hidden rounded-2xl border border-rule shadow-lift">
           <img
             src={teamImg}
-            alt="Staf IT berdiskusi dengan perawat di meja layanan rumah sakit"
-            className="h-full min-h-80 w-full object-cover"
-            width={1536}
-            height={1024}
+            alt="Ilustrasi 3D staf IT dan perawat berdiskusi di depan dasbor holografik"
+            className="aspect-[12/11] w-full object-cover"
+            width={1200}
+            height={1097}
             loading="lazy"
           />
         </div>
@@ -69,8 +69,8 @@ function About() {
         <h2 className="mt-3 font-display text-4xl text-foreground md:text-5xl">Yang saya pegang dalam bekerja</h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {values.map((v, i) => (
-            <div key={v.title} className="card-lift flex gap-5 rounded-xl border border-border bg-card p-6">
-              <span className="font-display text-4xl text-brass">0{i + 1}</span>
+            <div key={v.title} className="card-lift glass flex gap-5 rounded-xl border border-border p-6">
+              <span className="text-gradient font-display text-4xl">0{i + 1}</span>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">{v.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{v.text}</p>

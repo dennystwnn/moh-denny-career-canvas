@@ -32,7 +32,7 @@ function ExperiencePage() {
                   e.current ? "bg-primary ring-4 ring-primary-soft" : "border border-rule bg-background"
                 }`}
               />
-              <div className="card-lift rounded-xl border border-border bg-card p-7 md:p-8">
+              <div className="card-lift glass rounded-xl border border-border p-7 md:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="font-mono text-xs text-muted-foreground">{e.duration}</p>
                   {e.current && (
@@ -85,7 +85,7 @@ function ExperiencePage() {
             key={ed.school}
             className="mt-5 flex flex-col gap-5 rounded-2xl bg-ink-glow p-8 text-ink-foreground sm:flex-row sm:items-center md:p-10"
           >
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-ink-line text-brass">
+            <span className="icon-3d h-14 w-14 shrink-0 rounded-full">
               <GraduationCap className="h-6 w-6" />
             </span>
             <div className="flex-1">

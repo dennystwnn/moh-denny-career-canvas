@@ -30,7 +30,7 @@ function SkillsPage() {
         <p className="eyebrow flex items-center gap-1.5"><Star className="h-3.5 w-3.5 text-brass" /> Keahlian teratas</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {topSkills.map((s, i) => (
-            <div key={s} className="rounded-xl bg-gradient-primary p-6 shadow-glow text-primary-foreground">
+            <div key={s} className="card-lift rounded-xl bg-gradient-primary p-6 shadow-glow text-primary-foreground">
               <p className="font-mono text-xs text-primary-foreground/60">0{i + 1}</p>
               <p className="mt-3 font-display text-3xl">{s}</p>
             </div>
@@ -43,9 +43,9 @@ function SkillsPage() {
           {skillGroups.map((g, i) => {
             const Icon = icons[i % icons.length] ?? MonitorCog;
             return (
-              <div key={g.title} className="card-lift rounded-xl border border-border bg-card p-7">
+              <div key={g.title} className="card-lift glass rounded-xl border border-border p-7">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-accent-foreground">
+                  <span className="icon-3d h-11 w-11">
                     <Icon className="h-5 w-5" />
                   </span>
                   <h2 className="font-display text-2xl text-foreground">{g.title}</h2>
@@ -53,7 +53,7 @@ function SkillsPage() {
                 <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                   {g.items.map((s) => (
                     <li key={s} className="flex items-center gap-2.5 text-sm text-foreground/85">
-                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brass" />
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-primary" />
                       {s}
                     </li>
                   ))}
@@ -70,7 +70,7 @@ function SkillsPage() {
           {certifications.map((c) => (
             <DocumentCard key={c.title} url={c.url} className="flex-col p-6">
               <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-brass">
+                <span className="icon-3d h-12 w-12 shrink-0">
                   <Award className="h-5 w-5" />
                 </span>
                 <div className="flex-1">
@@ -89,14 +89,14 @@ function SkillsPage() {
           <p className="eyebrow">Bahasa</p>
           <ul className="mt-5 space-y-4">
             {languages.map((l) => (
-              <li key={l.name} className="rounded-xl border border-border bg-card p-5">
+              <li key={l.name} className="glass rounded-xl border border-border p-5">
                 <div className="flex items-baseline justify-between">
                   <span className="font-display text-xl text-foreground">{l.name}</span>
                   <span className="text-sm text-muted-foreground">{l.level}</span>
                 </div>
                 <div className="mt-3 flex gap-1.5" aria-label={`${l.score} dari 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (
-                    <span key={n} className={`h-1.5 flex-1 rounded-full ${n <= l.score ? "bg-primary" : "bg-muted"}`} />
+                    <span key={n} className={`h-1.5 flex-1 rounded-full ${n <= l.score ? "bg-gradient-primary" : "bg-muted"}`} />
                   ))}
                 </div>
               </li>
@@ -107,7 +107,7 @@ function SkillsPage() {
           <p className="eyebrow">Keterampilan non-teknis</p>
           <div className="mt-5 flex flex-wrap gap-3">
             {softSkills.map((s) => (
-              <span key={s} className="rounded-full border border-rule bg-card px-5 py-2.5 font-display text-lg text-foreground">
+              <span key={s} className="glass rounded-full border border-rule px-5 py-2.5 font-display text-lg text-foreground">
                 {s}
               </span>
             ))}

@@ -54,9 +54,9 @@ function ContactPage() {
               href={c.href}
               target={c.href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
-              className="card-lift flex items-center gap-4 rounded-xl border border-border bg-card p-5"
+              className="card-lift glass flex items-center gap-4 rounded-xl border border-border p-5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-accent-foreground">
+              <span className="icon-3d h-11 w-11 shrink-0">
                 <c.icon className="h-5 w-5" />
               </span>
               <div className="min-w-0">
@@ -66,11 +66,11 @@ function ContactPage() {
             </a>
           ))}
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-xl border border-border bg-card p-5">
+            <div className="glass rounded-xl border border-border p-5">
               <p className="eyebrow flex items-center gap-1.5"><Briefcase className="h-3.5 w-3.5" /> Kerja</p>
               <p className="mt-2 font-semibold text-foreground">{profile.workplace}</p>
             </div>
-            <div className="rounded-xl border border-border bg-card p-5">
+            <div className="glass rounded-xl border border-border p-5">
               <p className="eyebrow flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5" /> Domisili</p>
               <p className="mt-2 font-semibold text-foreground">{profile.location}</p>
             </div>

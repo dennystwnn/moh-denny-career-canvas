@@ -1,7 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Award, HeartPulse, Linkedin, MonitorCog, Network, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Linkedin } from "lucide-react";
 
-import heroImg from "@/assets/hero-hospital-it.jpg";
+import heroImg from "@/assets/hero-3d.jpg";
+import iconConsult from "@/assets/icon-consult-3d.jpg";
+import iconHealth from "@/assets/icon-health-3d.jpg";
+import iconNetwork from "@/assets/icon-network-3d.jpg";
+import iconSupport from "@/assets/icon-support-3d.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { Button } from "@/components/ui/button";
 import { highlights, profile, skillGroups, softSkills, topSkills, values } from "@/data/profile";
@@ -18,10 +22,10 @@ export const Route = createFileRoute("/")({
 });
 
 const focus = [
-  { icon: MonitorCog, title: "IT Technical Support", text: "Dukungan perangkat keras dan pengguna, termasuk bantuan jarak jauh lewat AnyDesk." },
-  { icon: Network, title: "Infrastruktur & Data", text: "Jaringan komputer dan penyimpanan data Synology yang andal." },
-  { icon: HeartPulse, title: "Healthcare IT", text: "Mendukung layanan RSUD Nganjuk dan proses akreditasi rumah sakit." },
-  { icon: ShieldCheck, title: "IT Consulting", text: "Membantu memilih dan menerapkan solusi teknologi yang tepat guna." },
+  { icon: iconSupport, title: "IT Technical Support", text: "Dukungan perangkat keras dan pengguna, termasuk bantuan jarak jauh lewat AnyDesk." },
+  { icon: iconNetwork, title: "Infrastruktur & Data", text: "Jaringan komputer dan penyimpanan data Synology yang andal." },
+  { icon: iconHealth, title: "Healthcare IT", text: "Mendukung layanan RSUD Nganjuk dan proses akreditasi rumah sakit." },
+  { icon: iconConsult, title: "IT Consulting", text: "Membantu memilih dan menerapkan solusi teknologi yang tepat guna." },
 ];
 
 function Index() {
@@ -39,7 +43,7 @@ function Index() {
               </span>
               {profile.position} · {profile.workplace}
             </p>
-            <h1 className="animate-rise mt-5 font-display text-5xl leading-[1.02] tracking-tight text-foreground text-neon md:text-7xl [animation-delay:80ms]">
+            <h1 className="animate-rise mt-5 font-display text-5xl leading-[1.02] tracking-tight text-foreground text-glow md:text-7xl [animation-delay:80ms]">
               {profile.name}
             </h1>
             <p className="animate-rise mt-4 text-gradient font-display text-2xl font-semibold leading-snug md:text-3xl [animation-delay:140ms]">
@@ -63,17 +67,19 @@ function Index() {
           </div>
 
           <div className="animate-rise relative [animation-delay:200ms]">
-            <div className="cyber-cut overflow-hidden border border-primary shadow-lift">
-              <img
-                src={heroImg}
-                alt="Ruang kerja tim IT rumah sakit dengan layar pemantauan jaringan"
-                className="aspect-[4/3] w-full object-cover"
-                width={1536}
-                height={1024}
-              />
+            <div className="animate-float">
+              <div className="tilt-3d overflow-hidden rounded-2xl border border-rule shadow-lift">
+                <img
+                  src={heroImg}
+                  alt="Ilustrasi 3D rumah sakit holografik yang terhubung ke jaringan server"
+                  className="aspect-square w-full object-cover"
+                  width={1100}
+                  height={1100}
+                />
+              </div>
             </div>
-            <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-paper md:-left-8">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-soft text-accent-foreground">
+            <div className="absolute -bottom-6 -left-4 flex items-center gap-3 glass rounded-xl border border-rule px-4 py-3 md:-left-8">
+              <span className="icon-3d h-10 w-10">
                 <Award className="h-5 w-5" />
               </span>
               <div>
@@ -87,7 +93,7 @@ function Index() {
 
       {/* Stats */}
       <section className="mx-auto max-w-6xl px-6">
-        <div className="-mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-card shadow-paper md:grid-cols-4">
+        <div className="-mt-8 grid grid-cols-2 overflow-hidden glass rounded-2xl border border-border md:grid-cols-4">
           {profile.stats.map((s, i) => (
             <div
               key={s.label}
@@ -104,9 +110,9 @@ function Index() {
       <div className="mt-16 overflow-hidden border-y border-border bg-card py-4">
         <div className="animate-marquee flex w-max gap-10">
           {[...allSkills, ...allSkills].map((s, i) => (
-            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-mono text-lg uppercase tracking-wider text-muted-foreground">
+            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-xl text-muted-foreground">
               {s}
-              <span className="h-1.5 w-1.5 rotate-45 bg-neon-pink" />
+              <span className="h-2 w-2 rounded-full bg-gradient-primary" />
             </span>
           ))}
         </div>
@@ -127,9 +133,9 @@ function Index() {
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {focus.map((f) => (
-            <div key={f.title} className="card-lift rounded-xl border border-border bg-card p-6">
-              <f.icon className="h-6 w-6 text-primary" />
-              <h3 className="mt-5 text-lg font-semibold text-foreground">{f.title}</h3>
+            <div key={f.title} className="card-lift glass rounded-xl border border-border p-6">
+              <img src={f.icon} alt="" aria-hidden="true" className="-ml-2 -mt-2 h-24 w-24 mix-blend-screen" width={360} height={360} loading="lazy" />
+              <h3 className="mt-3 text-lg font-semibold text-foreground">{f.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
             </div>
           ))}
@@ -170,7 +176,7 @@ function Index() {
               href={h.url}
               target="_blank"
               rel="noreferrer"
-              className="card-lift group rounded-xl border border-border bg-card p-7"
+              className="card-lift glass group rounded-xl border border-border p-7"
             >
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-medium text-accent-foreground">

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, FileText } from "lucide-react";
 
-import teamImg from "@/assets/teamwork-hospital.jpg";
+import teamImg from "@/assets/teamwork-3d.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { DocumentCard } from "@/components/portfolio/DocumentCard";
 import { PageHeader } from "@/components/portfolio/PageHeader";
@@ -29,15 +29,15 @@ function HighlightsPage() {
         {highlights.map((h, i) => (
           <article
             key={h.title}
-            className="grid overflow-hidden rounded-2xl border border-border bg-card shadow-paper md:grid-cols-[1fr_1.2fr]"
+            className="grid overflow-hidden glass rounded-2xl border border-border md:grid-cols-[1fr_1.2fr]"
           >
             {i === 0 ? (
               <img
                 src={teamImg}
-                alt="Tim IT berkolaborasi dengan tenaga medis selama persiapan akreditasi"
+                alt="Ilustrasi 3D tim IT dan tenaga medis berkolaborasi di depan dasbor holografik"
                 className="h-full min-h-64 w-full object-cover"
-                width={1536}
-                height={1024}
+                width={1200}
+                height={1097}
                 loading="lazy"
               />
             ) : (
@@ -81,7 +81,7 @@ function HighlightsPage() {
         {publications.map((p) => (
           <DocumentCard key={p.title} url={p.url} className="mt-5 flex-col rounded-2xl p-8 shadow-paper md:p-10">
             <div className="flex flex-col gap-6 md:flex-row">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-accent-foreground">
+              <span className="icon-3d h-14 w-14 shrink-0">
                 <FileText className="h-6 w-6" />
               </span>
               <div>

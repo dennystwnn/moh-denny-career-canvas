@@ -11,10 +11,10 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary font-display text-sm font-semibold text-primary-foreground">
+          <span className="flex h-8 w-8 items-center justify-center icon-3d rounded-full font-display text-sm font-semibold text-primary-foreground">
             DS
           </span>
-          <span className="animate-flicker font-display text-lg uppercase tracking-wide text-foreground">{profile.shortName}</span>
+          <span className="font-display text-lg text-foreground">{profile.shortName}</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
           {navItems.map((n) => (
