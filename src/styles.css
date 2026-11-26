@@ -220,10 +220,6 @@
 /* Static 3D tilt for showcase images */
 @utility tilt-3d {
   transform: perspective(1400px) rotateY(-14deg) rotateX(6deg);
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  &:hover {
-    transform: perspective(1400px) rotateY(-4deg) rotateX(2deg);
-  }
 }
 
 /* Glossy 3D tile behind a line icon */
@@ -255,15 +251,9 @@
   }
 }
 
-/* 3D tilt + lift on hover */
+/* Hover effects intentionally removed (owner request) */
 @utility card-lift {
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s, border-color 0.4s;
   transform-style: preserve-3d;
-  &:hover {
-    transform: perspective(900px) rotateX(5deg) rotateY(-4deg) translateY(-6px);
-    box-shadow: var(--shadow-lift);
-    border-color: var(--primary);
-  }
 }
 
 @keyframes marquee {
