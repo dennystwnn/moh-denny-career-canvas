@@ -68,7 +68,7 @@ function Index() {
 
           <div className="animate-rise relative [animation-delay:200ms]">
             <div className="animate-float">
-              <div className="tilt-3d overflow-hidden rounded-2xl border border-rule shadow-lift">
+              <div className="overflow-hidden rounded-2xl border border-rule shadow-lift">
                 <img
                   src={heroImg}
                   alt="Ilustrasi 3D rumah sakit holografik yang terhubung ke jaringan server"

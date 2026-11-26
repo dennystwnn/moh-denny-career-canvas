@@ -217,11 +217,6 @@
   box-shadow: var(--shadow-paper);
 }
 
-/* Static 3D tilt for showcase images */
-@utility tilt-3d {
-  transform: perspective(1400px) rotateY(-14deg) rotateX(6deg);
-}
-
 /* Glossy 3D tile behind a line icon */
 @utility icon-3d {
   display: flex;

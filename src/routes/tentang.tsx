@@ -52,7 +52,7 @@ function About() {
             ))}
           </dl>
         </div>
-        <div className="tilt-3d self-start overflow-hidden rounded-2xl border border-rule shadow-lift">
+        <div className="self-start overflow-hidden rounded-2xl border border-rule shadow-lift">
           <img
             src={teamImg}
             alt="Ilustrasi 3D staf IT dan perawat berdiskusi di depan dasbor holografik"
