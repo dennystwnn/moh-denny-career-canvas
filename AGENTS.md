@@ -33,3 +33,5 @@ use the editor.
 - Portfolio content lives in `src/data/profile.ts` (sourced from the owner's LinkedIn PDF); pages only render it — keeps profile edits in one place.
 - Each portfolio section is its own route; header/footer live in `__root.tsx` and every route sets `head()` via `pageMeta` in `src/lib/seo.ts` — consistent SEO per page.
 - Certifications and publications render through `DocumentCard`; an empty `url` in `profile.ts` shows a "coming soon" card instead of a dead link — owner fills links by hand.
+
+- Projects live in the `projects` array in `src/data/profile.ts` and render on `/proyek`; empty `url`/`repo` hide the link — owner adds projects by hand.

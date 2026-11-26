@@ -5,4 +5,5 @@
 - [x] Nama rumah sakit & jabatan (RSUD Nganjuk, Staff IT)
 - [x] Lengkapi dari Resume PDF; sertifikasi & publikasi bisa diklik ke dokumen asli
 - [x] Ganti tema menjadi gaya cyberpunk (gelap, neon)
-- [ ] Tema futuristik 3D + ikon & gambar 3D
+- [x] Tema futuristik 3D + ikon & gambar 3D
+- [x] Halaman Proyek (web/aplikasi buatan sendiri), data diisi user

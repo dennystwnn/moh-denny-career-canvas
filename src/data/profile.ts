@@ -214,11 +214,38 @@ export const highlights = [
   },
 ];
 
+// ─── Proyek ──────────────────────────────────────────────────────────────────
+// Tambahkan proyek web/aplikasi Anda di sini. `url` = demo/situs, `repo` = kode (opsional).
+// Biarkan "" bila belum ada tautan.
+export type Project = { title: string; year: string; type: string; summary: string; tech: string[]; url: string; repo: string };
+
+export const projects: Project[] = [
+  {
+    title: "Aplikasi Antrian Pelayanan Berbasis Web",
+    year: "2020",
+    type: "Aplikasi web",
+    summary: "Sistem antrian untuk Pengadilan Negeri Kediri Kelas 1-B agar pelayanan publik lebih tertib dan efisien.",
+    tech: ["Web", "PHP", "MySQL"],
+    url: "", // TODO: tautan demo
+    repo: "", // TODO: tautan kode
+  },
+  {
+    title: "Absensi QR Code + Notifikasi WhatsApp untuk SIAKAD",
+    year: "2021",
+    type: "Sistem informasi",
+    summary: "Absensi memakai QR Code dengan notifikasi pembayaran lewat WhatsApp pada sistem informasi akademik.",
+    tech: ["QR Code", "WhatsApp API", "Web"],
+    url: "",
+    repo: "",
+  },
+];
+
 export const navItems = [
   { to: "/", label: "Beranda" },
   { to: "/tentang", label: "Tentang" },
   { to: "/pengalaman", label: "Pengalaman" },
   { to: "/keahlian", label: "Keahlian" },
+  { to: "/proyek", label: "Proyek" },
   { to: "/sorotan", label: "Sorotan" },
   { to: "/kontak", label: "Kontak" },
 ] as const;

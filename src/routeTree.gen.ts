@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as KeahlianRouteImport } from './routes/keahlian'
 import { Route as KontakRouteImport } from './routes/kontak'
 import { Route as PengalamanRouteImport } from './routes/pengalaman'
+import { Route as ProyekRouteImport } from './routes/proyek'
 import { Route as SorotanRouteImport } from './routes/sorotan'
 import { Route as TentangRouteImport } from './routes/tentang'
 
@@ -36,6 +37,11 @@ const PengalamanRoute = PengalamanRouteImport.update({
   path: '/pengalaman',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProyekRoute = ProyekRouteImport.update({
+  id: '/proyek',
+  path: '/proyek',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SorotanRoute = SorotanRouteImport.update({
   id: '/sorotan',
   path: '/sorotan',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/keahlian': typeof KeahlianRoute
   '/kontak': typeof KontakRoute
   '/pengalaman': typeof PengalamanRoute
+  '/proyek': typeof ProyekRoute
   '/sorotan': typeof SorotanRoute
   '/tentang': typeof TentangRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/keahlian': typeof KeahlianRoute
   '/kontak': typeof KontakRoute
   '/pengalaman': typeof PengalamanRoute
+  '/proyek': typeof ProyekRoute
   '/sorotan': typeof SorotanRoute
   '/tentang': typeof TentangRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   '/keahlian': typeof KeahlianRoute
   '/kontak': typeof KontakRoute
   '/pengalaman': typeof PengalamanRoute
+  '/proyek': typeof ProyekRoute
   '/sorotan': typeof SorotanRoute
   '/tentang': typeof TentangRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/keahlian' | '/kontak' | '/pengalaman' | '/sorotan' | '/tentang'
+    | '/'
+    | '/keahlian'
+    | '/kontak'
+    | '/pengalaman'
+    | '/proyek'
+    | '/sorotan'
+    | '/tentang'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/keahlian' | '/kontak' | '/pengalaman' | '/sorotan' | '/tentang'
+  to:
+    | '/'
+    | '/keahlian'
+    | '/kontak'
+    | '/pengalaman'
+    | '/proyek'
+    | '/sorotan'
+    | '/tentang'
   id:
     | '__root__'
     | '/'
     | '/keahlian'
     | '/kontak'
     | '/pengalaman'
+    | '/proyek'
     | '/sorotan'
     | '/tentang'
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   KeahlianRoute: typeof KeahlianRoute
   KontakRoute: typeof KontakRoute
   PengalamanRoute: typeof PengalamanRoute
+  ProyekRoute: typeof ProyekRoute
   SorotanRoute: typeof SorotanRoute
   TentangRoute: typeof TentangRoute
 }
@@ -127,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PengalamanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/proyek': {
+      id: '/proyek'
+      path: '/proyek'
+      fullPath: '/proyek'
+      preLoaderRoute: typeof ProyekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sorotan': {
       id: '/sorotan'
       path: '/sorotan'
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   KeahlianRoute: KeahlianRoute,
   KontakRoute: KontakRoute,
   PengalamanRoute: PengalamanRoute,
+  ProyekRoute: ProyekRoute,
   SorotanRoute: SorotanRoute,
   TentangRoute: TentangRoute,
 }
