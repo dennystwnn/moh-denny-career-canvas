@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Briefcase, GraduationCap, MapPin } from "lucide-react";
 
-import teamImg from "@/assets/teamwork-3d.jpg";
+import teamImg from "@/assets/teamwork-anime.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { PageHeader } from "@/components/portfolio/PageHeader";
 import { education, profile, values } from "@/data/profile";
@@ -55,10 +55,10 @@ function About() {
         <div className="self-start overflow-hidden rounded-2xl border border-rule shadow-lift">
           <img
             src={teamImg}
-            alt="Ilustrasi 3D staf IT dan perawat berdiskusi di depan dasbor holografik"
-            className="aspect-[12/11] w-full object-cover"
+            alt="Ilustrasi anime staf IT dan perawat berbincang di depan laptop di lorong rumah sakit"
+            className="aspect-[3/2] w-full object-cover"
             width={1200}
-            height={1097}
+            height={800}
             loading="lazy"
           />
         </div>

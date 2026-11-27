@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Award, Linkedin } from "lucide-react";
 
-import heroImg from "@/assets/hero-3d.jpg";
+import heroImg from "@/assets/hero-anime.jpg";
 import iconConsult from "@/assets/icon-consult-3d.jpg";
 import iconHealth from "@/assets/icon-health-3d.jpg";
 import iconNetwork from "@/assets/icon-network-3d.jpg";
@@ -71,7 +71,7 @@ function Index() {
               <div className="overflow-hidden rounded-2xl border border-rule shadow-lift">
                 <img
                   src={heroImg}
-                  alt="Ilustrasi 3D rumah sakit holografik yang terhubung ke jaringan server"
+                  alt="Ilustrasi anime staf IT rumah sakit menatap langit senja dari jendela kantor"
                   className="aspect-square w-full object-cover"
                   width={1100}
                   height={1100}
