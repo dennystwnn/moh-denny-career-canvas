@@ -7,3 +7,4 @@
 - [x] Ganti tema menjadi gaya cyberpunk (gelap, neon)
 - [x] Tema futuristik 3D + ikon & gambar 3D
 - [x] Halaman Proyek (web/aplikasi buatan sendiri), data diisi user
+- [x] Visual ala bocchi.rocks (senja navy-lavender, kuning & pink)
