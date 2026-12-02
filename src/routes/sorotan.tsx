@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, FileText } from "lucide-react";
 
-import teamImg from "@/assets/teamwork-3d.jpg";
+import teamImg from "@/assets/teamwork-anime.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { DocumentCard } from "@/components/portfolio/DocumentCard";
 import { PageHeader } from "@/components/portfolio/PageHeader";

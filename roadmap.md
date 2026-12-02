@@ -9,4 +9,4 @@
 - [x] Halaman Proyek (web/aplikasi buatan sendiri), data diisi user
 - [x] Visual ala bocchi.rocks (senja navy-lavender, kuning & pink)
 - [x] Gambar ilustrasi anime lembut untuk Beranda & Tentang
-- [ ] Selaraskan ikon, visual, dan model seluruh halaman dengan gaya anime senja bocchi.rocks
+- [x] Selaraskan ikon, visual, dan model seluruh halaman dengan gaya anime senja bocchi.rocks

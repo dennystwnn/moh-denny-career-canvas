@@ -1,11 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Award, Linkedin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, HeartPulse, Headset, Lightbulb, Linkedin, Network } from "lucide-react";
 
 import heroImg from "@/assets/hero-anime.jpg";
-import iconConsult from "@/assets/icon-consult-3d.jpg";
-import iconHealth from "@/assets/icon-health-3d.jpg";
-import iconNetwork from "@/assets/icon-network-3d.jpg";
-import iconSupport from "@/assets/icon-support-3d.jpg";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { Button } from "@/components/ui/button";
 import { highlights, profile, skillGroups, softSkills, topSkills, values } from "@/data/profile";
@@ -22,10 +18,10 @@ export const Route = createFileRoute("/")({
 });
 
 const focus = [
-  { icon: iconSupport, title: "IT Technical Support", text: "Dukungan perangkat keras dan pengguna, termasuk bantuan jarak jauh lewat AnyDesk." },
-  { icon: iconNetwork, title: "Infrastruktur & Data", text: "Jaringan komputer dan penyimpanan data Synology yang andal." },
-  { icon: iconHealth, title: "Healthcare IT", text: "Mendukung layanan RSUD Nganjuk dan proses akreditasi rumah sakit." },
-  { icon: iconConsult, title: "IT Consulting", text: "Membantu memilih dan menerapkan solusi teknologi yang tepat guna." },
+  { icon: Headset, title: "IT Technical Support", text: "Dukungan perangkat keras dan pengguna, termasuk bantuan jarak jauh lewat AnyDesk." },
+  { icon: Network, title: "Infrastruktur & Data", text: "Jaringan komputer dan penyimpanan data Synology yang andal." },
+  { icon: HeartPulse, title: "Healthcare IT", text: "Mendukung layanan RSUD Nganjuk dan proses akreditasi rumah sakit." },
+  { icon: Lightbulb, title: "IT Consulting", text: "Membantu memilih dan menerapkan solusi teknologi yang tepat guna." },
 ];
 
 function Index() {
@@ -134,7 +130,7 @@ function Index() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {focus.map((f) => (
             <div key={f.title} className="card-lift glass rounded-xl border border-border p-6">
-              <img src={f.icon} alt="" aria-hidden="true" className="-ml-2 -mt-2 h-24 w-24 mix-blend-screen" width={360} height={360} loading="lazy" />
+              <span className="icon-3d h-14 w-14"><f.icon className="h-6 w-6" /></span>
               <h3 className="mt-3 text-lg font-semibold text-foreground">{f.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
             </div>
