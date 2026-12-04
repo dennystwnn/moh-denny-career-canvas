@@ -10,7 +10,12 @@ export function SiteHeader() {
   // Night sky at the top, daylight after scrolling down (like bocchi.rocks)
   useEffect(() => {
     const update = () => {
-      document.documentElement.dataset["sky"] = window.scrollY > window.innerHeight * 0.55 ? "day" : "night";
+      const h = window.innerHeight;
+      // Night layer fades gradually from 20% to 110% of the first screen
+      const night = Math.min(1, Math.max(0, 1 - (window.scrollY - h * 0.2) / (h * 0.9)));
+      const root = document.documentElement;
+      root.style.setProperty("--night", night.toFixed(3));
+      root.dataset["sky"] = night < 0.5 ? "day" : "night";
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

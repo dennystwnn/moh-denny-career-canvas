@@ -140,6 +140,9 @@ html[data-sky="day"] {
 @layer base {
   * {
     border-color: var(--color-border);
+    transition-property: color, background-color, border-color, box-shadow, fill, stroke;
+    transition-duration: 1.2s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
   html {
     scroll-behavior: smooth;
@@ -150,7 +153,7 @@ html[data-sky="day"] {
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.8s ease, color 0.8s ease;
+    transition: background-color 1.2s ease, color 1.2s ease;
   }
   /* Night sky layer that fades out when the page is scrolled (bocchi.rocks style) */
   body::before {
@@ -160,10 +163,8 @@ html[data-sky="day"] {
     z-index: -1;
     pointer-events: none;
     background-image: linear-gradient(180deg, oklch(0.16 0.1 272) 0%, oklch(0.24 0.12 272) 40%, oklch(0.42 0.09 280) 100%);
-    transition: opacity 0.8s ease;
-  }
-  html[data-sky="day"] body::before {
-    opacity: 0;
+    opacity: var(--night, 1);
+    transition: opacity 0.25s linear;
   }
   html[data-sky="day"] {
     color-scheme: light;
