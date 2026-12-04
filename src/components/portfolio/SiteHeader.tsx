@@ -1,12 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { Linkedin, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { navItems, profile } from "@/data/profile";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  // Night sky at the top, daylight after scrolling down (like bocchi.rocks)
+  useEffect(() => {
+    const update = () => {
+      document.documentElement.dataset["sky"] = window.scrollY > window.innerHeight * 0.55 ? "day" : "night";
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">

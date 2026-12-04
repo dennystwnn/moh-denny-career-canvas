@@ -112,6 +112,31 @@
   --shadow-glow: 0 10px 28px -10px oklch(0.93 0.17 105 / 55%);
 }
 
+/* Daylight tokens once the visitor scrolls past the night hero */
+html[data-sky="day"] {
+  --background: oklch(0.985 0.008 280);
+  --foreground: oklch(0.24 0.09 275);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.09 275);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.09 275);
+  --primary: oklch(0.42 0.15 278);
+  --primary-foreground: oklch(0.99 0.01 270);
+  --primary-soft: oklch(0.42 0.15 278 / 10%);
+  --accent: oklch(0.42 0.15 278 / 10%);
+  --accent-foreground: oklch(0.38 0.15 278);
+  --pink: oklch(0.6 0.17 350);
+  --muted: oklch(0.95 0.02 280);
+  --muted-foreground: oklch(0.45 0.05 275);
+  --border: oklch(0.3 0.08 275 / 14%);
+  --rule: oklch(0.3 0.08 275 / 22%);
+  --input: oklch(0.3 0.08 275 / 20%);
+  --ring: oklch(0.42 0.15 278);
+  --gradient-primary: linear-gradient(120deg, oklch(0.45 0.16 280), oklch(0.6 0.17 350));
+  --shadow-paper: 0 18px 40px -26px oklch(0.3 0.1 275 / 35%);
+  --shadow-lift: 0 26px 50px -26px oklch(0.3 0.1 275 / 40%);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -125,8 +150,23 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.8s ease, color 0.8s ease;
+  }
+  /* Night sky layer that fades out when the page is scrolled (bocchi.rocks style) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-image: linear-gradient(180deg, oklch(0.16 0.1 272) 0%, oklch(0.24 0.12 272) 40%, oklch(0.42 0.09 280) 100%);
-    background-attachment: fixed;
+    transition: opacity 0.8s ease;
+  }
+  html[data-sky="day"] body::before {
+    opacity: 0;
+  }
+  html[data-sky="day"] {
+    color-scheme: light;
   }
   .font-display {
     font-weight: 600;
@@ -200,6 +240,7 @@
 /* Soft flat card */
 @utility glass {
   background-color: var(--card);
+  transition: background-color 0.8s ease, color 0.8s ease, box-shadow 0.8s ease;
   box-shadow: var(--shadow-paper);
 }
 
