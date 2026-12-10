@@ -1,6 +1,6 @@
-# Moh Denny Career Canvas
+# Career Canvas
 
-buat portofolio dari profil linkedin www.likedin.com/moh-dennysetiawan
+dari profil linkedin www.likedin.com/moh-dennysetiawan
 
 This project was built with [Lovable](https://lovable.dev).
 
