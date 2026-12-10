@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /** Card that opens the original document in a new tab when `url` is set. */
 export function DocumentCard({ url, className, children }: { url: string; className?: string; children: ReactNode }) {
-  const base = cn("glass flex rounded-xl border border-border", className);
+  const base = cn("flex border-b border-rule", className);
 
   if (!url) {
     return (

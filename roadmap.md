@@ -11,3 +11,4 @@
 - [x] Gambar ilustrasi anime lembut untuk Beranda & Tentang
 - [x] Selaraskan ikon, visual, dan model seluruh halaman dengan gaya anime senja bocchi.rocks
 - [x] Satukan portofolio menjadi satu halaman panjang ala bocchi.rocks dengan gaya lebih santai
+- [ ] Dekatkan lagi visual dan tata letak dengan bocchi.rocks: pembuka terbelah, judul tulisan tangan, dan konten berbasis daftar

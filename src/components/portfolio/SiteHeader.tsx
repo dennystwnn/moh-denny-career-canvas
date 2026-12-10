@@ -6,6 +6,7 @@ import { navItems, profile } from "@/data/profile";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   // The night sky gradually becomes daylight while the single page is scrolled.
   useEffect(() => {
@@ -15,6 +16,7 @@ export function SiteHeader() {
       const root = document.documentElement;
       root.style.setProperty("--night", night.toFixed(3));
       root.dataset["sky"] = night < 0.5 ? "day" : "night";
+      setScrolled(window.scrollY > 24);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
