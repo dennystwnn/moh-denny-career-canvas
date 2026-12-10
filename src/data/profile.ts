@@ -241,11 +241,11 @@ export const projects: Project[] = [
 ];
 
 export const navItems = [
-  { to: "/", label: "Beranda" },
-  { to: "/tentang", label: "Tentang" },
-  { to: "/pengalaman", label: "Pengalaman" },
-  { to: "/keahlian", label: "Keahlian" },
-  { to: "/proyek", label: "Proyek" },
-  { to: "/sorotan", label: "Sorotan" },
-  { to: "/kontak", label: "Kontak" },
+  { to: "/#beranda", label: "Beranda" },
+  { to: "/#sorotan", label: "Sorotan" },
+  { to: "/#tentang", label: "Tentang" },
+  { to: "/#pengalaman", label: "Pengalaman" },
+  { to: "/#keahlian", label: "Keahlian" },
+  { to: "/#proyek", label: "Proyek" },
+  { to: "/#kontak", label: "Kontak" },
 ] as const;

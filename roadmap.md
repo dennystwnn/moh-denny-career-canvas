@@ -10,3 +10,4 @@
 - [x] Visual ala bocchi.rocks (senja navy-lavender, kuning & pink)
 - [x] Gambar ilustrasi anime lembut untuk Beranda & Tentang
 - [x] Selaraskan ikon, visual, dan model seluruh halaman dengan gaya anime senja bocchi.rocks
+- [x] Satukan portofolio menjadi satu halaman panjang ala bocchi.rocks dengan gaya lebih santai
