@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Layar komputer dengan tanda prompt terminal">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#141838"/>
+      <stop offset="0.55" stop-color="#2b2a63"/>
+      <stop offset="1" stop-color="#7f78d8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="15" fill="url(#sky)"/>
+
+  <!-- monitor screen -->
+  <rect x="7" y="11" width="50" height="36" rx="7" fill="#0b0f2c" stroke="#ab9ff5" stroke-width="3.5"/>
+
+  <!-- terminal prompt: chevron + underscore, thick enough to read at 16px -->
+  <path d="M17 21 L27.5 29 L17 37" fill="none" stroke="#f7e79c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="32" width="17" height="6" rx="3" fill="#f7e79c"/>
+</svg>
