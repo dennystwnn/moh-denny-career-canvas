@@ -24,7 +24,11 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
+    <header
+      className={`fixed inset-x-0 top-0 z-30 border-b ${
+        scrolled || open ? "border-border bg-background/85 backdrop-blur" : "border-transparent bg-transparent"
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <a href="/#beranda" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <span className="icon-3d flex h-8 w-8 items-center justify-center rounded-full font-display text-sm font-semibold">
