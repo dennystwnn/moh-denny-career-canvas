@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-import heroImg from "@/assets/hero-anime.jpg";
+import heroImg from "@/assets/hero-anime.jpg.asset.json";
 import soloImg from "@/assets/solo-anime.jpg.asset.json";
 import { DocumentCard } from "@/components/portfolio/DocumentCard";
 import {
@@ -103,7 +103,7 @@ function Index() {
         <div className="grid lg:min-h-svh lg:grid-cols-[57%_43%]">
           <div className="relative min-h-[58svh] lg:min-h-svh">
             <img
-              src={heroImg}
+              src={heroImg.url}
               alt="Ilustrasi anime Denny menatap langit senja dari ruang IT rumah sakit"
               className="absolute inset-0 h-full w-full object-cover"
               width={1100}
