@@ -22,8 +22,7 @@ import {
 import type { ReactNode } from "react";
 
 import heroImg from "@/assets/hero-anime.jpg";
-import teamImg from "@/assets/teamwork-anime.jpg";
-import soloImg from "@/assets/solo-anime.jpg";
+import soloImg from "@/assets/solo-anime.jpg.asset.json";
 import { DocumentCard } from "@/components/portfolio/DocumentCard";
 import {
   certifications,
@@ -205,33 +204,15 @@ function Index() {
       <section id="tentang" className="scroll-mt-20 px-6 py-24 md:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="Kenalan dulu" title="Tentang" subtitle="Denny Setiawan" />
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            <figure className="border border-rule bg-card p-2 shadow-paper">
+          <div className="mt-14 border border-rule bg-card p-2 shadow-paper">
               <img
-                src={soloImg}
+                src={soloImg.url}
                 alt="Ilustrasi anime Denny bekerja sendirian di ruang IT rumah sakit saat senja, di depan dua monitor"
-                className="aspect-[3/2] w-full object-cover"
+                className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
                 width={1200}
                 height={800}
                 loading="lazy"
               />
-              <figcaption className="px-2 pb-1 pt-3 font-script text-2xl text-pink">
-                sendirian, di depan dua monitor
-              </figcaption>
-            </figure>
-            <figure className="border border-rule bg-card p-2 shadow-paper">
-              <img
-                src={teamImg}
-                alt="Ilustrasi anime Denny dan perawat berbincang santai di depan laptop"
-                className="aspect-[3/2] w-full object-cover"
-                width={1200}
-                height={800}
-                loading="lazy"
-              />
-              <figcaption className="px-2 pb-1 pt-3 font-script text-2xl text-pink">
-                ngobrol santai sama perawat
-              </figcaption>
-            </figure>
           </div>
 
           <div className="mt-14 grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">

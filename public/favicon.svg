@@ -14,5 +14,5 @@
 
   <!-- terminal prompt: chevron + underscore, thick enough to read at 16px -->
   <path d="M17 21 L27.5 29 L17 37" fill="none" stroke="#f7e79c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="30" y="32" width="17" height="6" rx="3" fill="#f7e79c"/>
+  <rect x="37" y="32" width="13" height="6" rx="3" fill="#f7e79c"/>
 </svg>
