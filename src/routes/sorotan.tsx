@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, FileText } from "lucide-react";
 
-import teamImg from "@/assets/teamwork-anime.jpg";
+import soloImg from "@/assets/solo-anime.jpg.asset.json";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { DocumentCard } from "@/components/portfolio/DocumentCard";
 import { PageHeader } from "@/components/portfolio/PageHeader";
@@ -33,11 +33,11 @@ function HighlightsPage() {
           >
             {i === 0 ? (
               <img
-                src={teamImg}
-                alt="Ilustrasi 3D tim IT dan tenaga medis berkolaborasi di depan dasbor holografik"
+                src={soloImg.url}
+                alt="Ilustrasi anime Denny bekerja sendiri di ruang IT rumah sakit saat senja"
                 className="h-full min-h-64 w-full object-cover"
                 width={1200}
-                height={1097}
+                height={800}
                 loading="lazy"
               />
             ) : (

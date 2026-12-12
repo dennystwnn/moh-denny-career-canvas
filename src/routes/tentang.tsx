@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Briefcase, GraduationCap, MapPin } from "lucide-react";
 
-import teamImg from "@/assets/teamwork-anime.jpg";
+import soloImg from "@/assets/solo-anime.jpg.asset.json";
 import { ContactCta } from "@/components/portfolio/ContactCta";
 import { PageHeader } from "@/components/portfolio/PageHeader";
 import { education, profile, values } from "@/data/profile";
@@ -54,8 +54,8 @@ function About() {
         </div>
         <div className="self-start overflow-hidden rounded-2xl border border-rule shadow-lift">
           <img
-            src={teamImg}
-            alt="Ilustrasi anime staf IT dan perawat berbincang di depan laptop di lorong rumah sakit"
+            src={soloImg.url}
+            alt="Ilustrasi anime Denny bekerja sendiri di ruang IT rumah sakit saat senja"
             className="aspect-[3/2] w-full object-cover"
             width={1200}
             height={800}
