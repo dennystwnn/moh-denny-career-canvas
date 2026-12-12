@@ -38,13 +38,17 @@ import {
   values,
 } from "@/data/profile";
 import { pageMeta } from "@/lib/seo";
+import { assetUrl } from "@/lib/assets";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: pageMeta(
+    meta: [...pageMeta(
       "Moh. Denny Setiawan — IT Support & Teman Ngobrol Teknologi",
       "Satu halaman tentang Denny Setiawan: IT Staff RSUD Nganjuk, pengalaman, keahlian, sertifikasi, dan proyek web yang pernah dibuat.",
     ),
+      { property: "og:image", content: assetUrl(heroImg) },
+      { name: "twitter:image", content: assetUrl(heroImg) },
+    ],
   }),
   component: Index,
 });
@@ -103,7 +107,7 @@ function Index() {
         <div className="grid lg:min-h-svh lg:grid-cols-[57%_43%]">
           <div className="relative min-h-[58svh] lg:min-h-svh">
             <img
-              src={heroImg.url}
+              src={assetUrl(heroImg)}
               alt="Ilustrasi anime Denny menatap langit senja dari ruang IT rumah sakit"
               className="absolute inset-0 h-full w-full object-cover"
               width={1100}
@@ -206,7 +210,7 @@ function Index() {
           <SectionHeading eyebrow="Kenalan dulu" title="Tentang" subtitle="Denny Setiawan" />
           <div className="mt-14 border border-rule bg-card p-2 shadow-paper">
               <img
-                src={soloImg.url}
+                src={assetUrl(soloImg)}
                 alt="Ilustrasi anime Denny bekerja sendirian di ruang IT rumah sakit saat senja, di depan dua monitor"
                 className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
                 width={1200}

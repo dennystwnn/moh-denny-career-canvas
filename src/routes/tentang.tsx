@@ -6,13 +6,17 @@ import { ContactCta } from "@/components/portfolio/ContactCta";
 import { PageHeader } from "@/components/portfolio/PageHeader";
 import { education, profile, values } from "@/data/profile";
 import { pageMeta } from "@/lib/seo";
+import { assetUrl } from "@/lib/assets";
 
 export const Route = createFileRoute("/tentang")({
   head: () => ({
-    meta: pageMeta(
+    meta: [...pageMeta(
       "Tentang — Moh. Denny Setiawan",
       "Kenali Moh. Denny Setiawan, lulusan Teknik Informatika UNP Kediri dan IT Staff RSUD Nganjuk: cara kerja dan nilai yang ia pegang.",
     ),
+      { property: "og:image", content: assetUrl(soloImg) },
+      { name: "twitter:image", content: assetUrl(soloImg) },
+    ],
   }),
   component: About,
 });
@@ -54,7 +58,7 @@ function About() {
         </div>
         <div className="self-start overflow-hidden rounded-2xl border border-rule shadow-lift">
           <img
-            src={soloImg.url}
+            src={assetUrl(soloImg)}
             alt="Ilustrasi anime Denny bekerja sendiri di ruang IT rumah sakit saat senja"
             className="aspect-[3/2] w-full object-cover"
             width={1200}

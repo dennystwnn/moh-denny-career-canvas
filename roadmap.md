@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Perbaiki alamat gambar untuk situs eksternal dennystwn.vercel.app dan verifikasi pemuatannya (penerapan di Vercel memerlukan deployment ulang oleh pemilik).
 - [x] Ganti favicon bertema IT dan gambar kedua menjadi suasana bekerja sendiri di ruang IT.
 - [x] Portofolio awal gaya bersih & profesional
 - [x] Multi-halaman, lebih menarik, isi sesuai profil LinkedIn asli (moh-dennysetiawan: tim IT rumah sakit)

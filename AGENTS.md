@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 - New app illustrations use CDN asset pointers; the favicon stays in public — keeps media lightweight and the browser tab icon directly accessible.
+- Resolve illustration pointers through `assetUrl` using the verified Lovable asset-serving origin — relative asset paths are unavailable on external deployments such as Vercel.
 - Portfolio content lives in `src/data/profile.ts` (sourced from the owner's LinkedIn PDF); pages only render it — keeps profile edits in one place.
 - The main portfolio is one long page in `src/routes/index.tsx` with anchored sections; header/footer live in `__root.tsx`, and content routes set `head()` via `pageMeta` in `src/lib/seo.ts` — one-page navigation with consistent metadata.
 - Certifications and publications render through `DocumentCard`; an empty `url` in `profile.ts` shows a "coming soon" card instead of a dead link — owner fills links by hand.

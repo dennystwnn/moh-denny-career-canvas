@@ -7,13 +7,17 @@ import { DocumentCard } from "@/components/portfolio/DocumentCard";
 import { PageHeader } from "@/components/portfolio/PageHeader";
 import { highlights, publications } from "@/data/profile";
 import { pageMeta } from "@/lib/seo";
+import { assetUrl } from "@/lib/assets";
 
 export const Route = createFileRoute("/sorotan")({
   head: () => ({
-    meta: pageMeta(
+    meta: [...pageMeta(
       "Sorotan — Moh. Denny Setiawan",
       "Momen penting Moh. Denny Setiawan: akreditasi RSUD Nganjuk, sertifikat Software Testing, dan publikasi tentang absensi QR Code pada SIAKAD.",
     ),
+      { property: "og:image", content: assetUrl(soloImg) },
+      { name: "twitter:image", content: assetUrl(soloImg) },
+    ],
   }),
   component: HighlightsPage,
 });
@@ -33,7 +37,7 @@ function HighlightsPage() {
           >
             {i === 0 ? (
               <img
-                src={soloImg.url}
+                src={assetUrl(soloImg)}
                 alt="Ilustrasi anime Denny bekerja sendiri di ruang IT rumah sakit saat senja"
                 className="h-full min-h-64 w-full object-cover"
                 width={1200}
