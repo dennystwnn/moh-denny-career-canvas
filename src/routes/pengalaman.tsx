@@ -46,13 +46,6 @@ function ExperiencePage() {
                   <MapPin className="h-3.5 w-3.5 text-brass" /> {e.place} · {e.kind}
                 </p>
 
-                {e.employers && (
-                  <p className="mt-3 text-sm text-foreground/75">
-                    <span className="text-muted-foreground">Melalui: </span>
-                    {e.employers.join(" · ")}
-                  </p>
-                )}
-
                 <ul className="mt-6 divide-y divide-border rounded-lg border border-border">
                   {e.roles.map((r) => (
                     <li key={r.period} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3">

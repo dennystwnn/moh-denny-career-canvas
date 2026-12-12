@@ -274,9 +274,6 @@ function Index() {
                   <h3 className="mt-5 font-display text-3xl leading-tight text-foreground md:text-4xl">{experience.org}</h3>
                   <p className="mt-3 text-sm text-muted-foreground">{experience.place} · {experience.kind}</p>
                   {experience.current && <p className="mt-4 text-sm font-medium text-pink">● Sekarang di sini</p>}
-                  {experience.employers && (
-                    <p className="mt-5 text-xs leading-relaxed text-muted-foreground">Bersama {experience.employers.join(" · ")}</p>
-                  )}
                 </div>
                 <div>
                   <ul className="space-y-3">
