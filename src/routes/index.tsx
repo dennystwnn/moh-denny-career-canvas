@@ -39,6 +39,7 @@ import {
 } from "@/data/profile";
 import { pageMeta } from "@/lib/seo";
 import { assetUrl } from "@/lib/assets";
+import { useTextReveal } from "@/hooks/use-text-reveal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -100,8 +101,9 @@ function SectionHeading({
 }
 
 function Index() {
+  const textRevealRef = useTextReveal();
   return (
-    <>
+    <div ref={textRevealRef} className="portfolio-content">
       {/* Split main visual and news, following the reference site's opening composition. */}
       <section id="beranda" className="bg-hero overflow-hidden">
         <div className="grid lg:min-h-svh lg:grid-cols-[57%_43%]">
@@ -125,17 +127,17 @@ function Index() {
 
           <div className="relative flex min-h-svh flex-col px-6 pb-10 pt-24 sm:px-10 lg:px-12 lg:pt-20">
             <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
-              <p className="animate-rise font-display text-xs tracking-[0.2em] text-ink-muted">（ PORTOFOLIO IT · 2026 ）</p>
-              <h1 className="animate-rise mt-5 font-display text-4xl leading-tight text-primary xl:text-5xl [animation-delay:80ms]">
+              <p className="font-display text-xs tracking-[0.2em] text-ink-muted">（ PORTOFOLIO IT · 2026 ）</p>
+              <h1 className="mt-5 font-display text-4xl leading-tight text-primary xl:text-5xl">
                 （ {profile.name} ）
               </h1>
-              <p className="animate-rise mt-2 font-script text-4xl text-ink-foreground sm:text-5xl [animation-delay:140ms]">
+              <p className="mt-2 font-script text-4xl text-ink-foreground sm:text-5xl">
                 IT support, tanpa ribet.
               </p>
-              <p className="animate-rise mx-auto mt-6 max-w-md text-sm leading-relaxed text-ink-muted [animation-delay:200ms]">
+              <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-ink-muted">
                 Menjaga komputer, jaringan, dan sistem di {profile.workplace}, supaya teman-teman bisa fokus merawat pasien.
               </p>
-              <div className="animate-rise mt-8 flex flex-wrap justify-center gap-6 text-sm [animation-delay:260ms]">
+              <div data-text-reveal className="mt-8 flex flex-wrap justify-center gap-6 text-sm">
                 <a href="#tentang" className="inline-flex items-center gap-2 border-b border-primary pb-1 text-primary">
                   Kenalan dulu <ArrowDown className="h-4 w-4" />
                 </a>
@@ -459,6 +461,6 @@ function Index() {
           <p className="mt-9 break-all font-mono text-sm text-ink-muted">{profile.email}</p>
         </div>
       </section>
-    </>
+    </div>
   );
 }

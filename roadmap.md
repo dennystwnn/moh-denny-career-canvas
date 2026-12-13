@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Dekatkan transisi tulisan ke bocchi.rocks dengan kemunculan lembut bertahap saat digulir.
 - [x] Perbaiki alamat gambar untuk situs eksternal dennystwn.vercel.app dan verifikasi pemuatannya (penerapan di Vercel memerlukan deployment ulang oleh pemilik).
 - [x] Ganti favicon bertema IT dan gambar kedua menjadi suasana bekerja sendiri di ruang IT.
 - [x] Portofolio awal gaya bersih & profesional
