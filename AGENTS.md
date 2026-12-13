@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 - Main-page text uses the scoped `useTextReveal` observer with one-shot, staggered scroll entrances and reduced-motion fallback — keeps content readable without scripts and avoids replaying animations while scrolling back.
+- Section title groups use fluid script sizing, horizontal handwriting-style reveals, in-place blurred labels, and a delayed line reveal — separates title choreography from the body-text entrance.
 - New app illustrations use CDN asset pointers; the favicon stays in public — keeps media lightweight and the browser tab icon directly accessible.
 - Resolve illustration pointers through `assetUrl` using the verified Lovable asset-serving origin — relative asset paths are unavailable on external deployments such as Vercel.
 - Portfolio content lives in `src/data/profile.ts` (sourced from the owner's LinkedIn PDF); pages only render it — keeps profile edits in one place.

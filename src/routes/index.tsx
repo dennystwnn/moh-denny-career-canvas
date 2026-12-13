@@ -71,11 +71,12 @@ function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <p className={`font-display text-sm tracking-[0.12em] ${light ? "text-ink-muted" : "text-muted-foreground"}`}>
+      <div data-text-reveal className="section-title-group">
+      <p className={`section-title-label font-display ${light ? "text-ink-muted" : "text-muted-foreground"}`}>
         （{eyebrow}）
       </p>
       <h2
-        className={`mt-2 font-script text-7xl leading-[1.15] md:text-8xl ${
+        className={`section-title-handwriting mt-2 font-script ${
           light ? "text-ink-foreground" : "text-foreground"
         }`}
       >
@@ -83,14 +84,15 @@ function SectionHeading({
       </h2>
       {subtitle && (
         <p
-          className={`mt-1 font-mono text-xs uppercase tracking-[0.4em] ${
+          className={`section-title-caption mt-2 font-display ${
             light ? "text-ink-muted" : "text-muted-foreground"
           }`}
         >
           {subtitle}
         </p>
       )}
-      <div className={`mx-auto mt-7 h-px w-24 ${light ? "bg-ink-line" : "bg-rule"}`} aria-hidden="true" />
+      <div className={`section-title-rule mx-auto mt-7 h-px w-24 ${light ? "bg-ink-line" : "bg-rule"}`} aria-hidden="true" />
+      </div>
       {children && (
         <p className={`mx-auto mt-6 max-w-xl leading-relaxed ${light ? "text-ink-muted" : "text-muted-foreground"}`}>
           {children}
@@ -154,9 +156,9 @@ function Index() {
 
             <div id="sorotan" className="scroll-mt-24 border-t border-ink-line pt-5">
               <div className="flex items-end justify-between gap-4">
-                <div>
-                  <p className="font-display text-xs text-ink-muted">（ Kabar terbaru ）</p>
-                  <h2 className="mt-1 font-script text-6xl leading-none text-ink-foreground">Sorotan</h2>
+                <div data-text-reveal className="section-title-group section-title-compact">
+                  <p className="section-title-label font-display text-ink-muted">（ Kabar terbaru ）</p>
+                  <h2 className="section-title-handwriting mt-1 font-script text-ink-foreground">Sorotan</h2>
                 </div>
                 <p className="hidden pb-1 font-mono text-[10px] uppercase tracking-[0.3em] text-ink-muted sm:block">Cerita & kabar</p>
               </div>
@@ -347,7 +349,7 @@ function Index() {
           <div className="mt-20 grid gap-14 lg:grid-cols-[1.35fr_0.65fr]">
             <div>
               <p className="font-display text-sm text-muted-foreground">（ Sertifikat ）</p>
-              <h3 className="mt-1 font-script text-5xl text-foreground">Terus belajar.</h3>
+              <h3 className="section-subheading mt-1 font-script text-foreground">Terus belajar.</h3>
               <div className="mt-7 border-t border-rule">
                 {certifications.map((certificate) => (
                   <DocumentCard key={certificate.title} url={certificate.url} className="flex-col py-5">
@@ -365,7 +367,7 @@ function Index() {
             </div>
             <div>
               <p className="font-display text-sm text-muted-foreground">（ Bahasa ）</p>
-              <h3 className="mt-1 font-script text-5xl text-foreground">Ngobrol pakai</h3>
+              <h3 className="section-subheading mt-1 font-script text-foreground">Ngobrol pakai</h3>
               <ul className="mt-7 border-t border-rule">
                 {languages.map((language) => (
                   <li key={language.name} className="border-b border-rule py-4">
@@ -425,7 +427,7 @@ function Index() {
 
           <div className="mt-20">
             <p className="font-display text-sm text-muted-foreground">（ Publikasi ）</p>
-            <h3 className="mt-1 font-script text-5xl text-foreground">Pernah naik cetak juga.</h3>
+            <h3 className="section-subheading mt-1 font-script text-foreground">Pernah naik cetak juga.</h3>
             {publications.map((publication) => (
               <DocumentCard key={publication.title} url={publication.url} className="mt-7 flex-col border-y py-8">
                 <div className="flex flex-col gap-5 md:flex-row">

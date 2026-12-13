@@ -226,11 +226,99 @@ html[data-sky="day"] {
   filter: blur(0);
 }
 
+.section-title-handwriting {
+  font-size: clamp(3.25rem, 9vw, 7.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.section-title-label {
+  font-size: clamp(0.75rem, 1.23vw, 1rem);
+  letter-spacing: 0.2em;
+  line-height: 1.7;
+}
+
+.section-title-caption {
+  font-size: clamp(0.75rem, 1.08vw, 0.875rem);
+  letter-spacing: 0.18em;
+  line-height: 1.7;
+}
+
+.section-title-compact .section-title-handwriting {
+  font-size: clamp(3rem, 5.2vw, 4.5rem);
+}
+
+.section-subheading {
+  font-size: clamp(1.875rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Titles reveal horizontally like handwriting; labels resolve from blur in place. */
+.portfolio-content .section-title-group[data-reveal],
+.portfolio-content .section-subheading[data-reveal] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.section-title-group .section-title-handwriting,
+.portfolio-content .section-subheading[data-reveal] {
+  clip-path: inset(-20% -8% -20% -8%);
+  transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.35, 1), color 1.2s ease;
+}
+
+.section-title-group[data-reveal="pending"] .section-title-handwriting,
+.portfolio-content .section-subheading[data-reveal="pending"] {
+  clip-path: inset(-20% 108% -20% -8%);
+}
+
+.section-title-group .section-title-label,
+.section-title-group .section-title-caption {
+  opacity: 1;
+  filter: blur(0);
+  transition: opacity 1.2s ease, filter 1.2s ease, color 1.2s ease;
+}
+
+.section-title-group .section-title-caption {
+  transition-delay: 0.25s, 0.25s, 0s;
+}
+
+.section-title-group[data-reveal="pending"] .section-title-label,
+.section-title-group[data-reveal="pending"] .section-title-caption {
+  opacity: 0;
+  filter: blur(10px);
+}
+
+.section-title-rule {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 0.8s 0.5s ease, background-color 1.2s ease;
+}
+
+.section-title-group[data-reveal="pending"] .section-title-rule {
+  transform: scaleX(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .portfolio-content [data-reveal] {
     opacity: 1;
     transform: none;
     filter: none;
+    transition: none;
+  }
+  .section-title-group[data-reveal] .section-title-handwriting,
+  .portfolio-content .section-subheading[data-reveal] {
+    clip-path: none;
+    transition: none;
+  }
+  .section-title-group[data-reveal] .section-title-label,
+  .section-title-group[data-reveal] .section-title-caption,
+  .section-title-group[data-reveal] .section-title-rule {
+    opacity: 1;
+    filter: none;
+    transform: none;
     transition: none;
   }
 }
