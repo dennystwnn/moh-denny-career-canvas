@@ -349,7 +349,7 @@ function Index() {
           <div className="mt-20 grid gap-14 lg:grid-cols-[1.35fr_0.65fr]">
             <div>
               <p className="font-display text-sm text-muted-foreground">（ Sertifikat ）</p>
-              <h3 className="section-subheading mt-1 font-script text-foreground">Terus belajar.</h3>
+              <h3 className="section-subheading mt-1 font-script text-foreground"><span>Terus belajar.</span></h3>
               <div className="mt-7 border-t border-rule">
                 {certifications.map((certificate) => (
                   <DocumentCard key={certificate.title} url={certificate.url} className="flex-col py-5">
@@ -367,7 +367,7 @@ function Index() {
             </div>
             <div>
               <p className="font-display text-sm text-muted-foreground">（ Bahasa ）</p>
-              <h3 className="section-subheading mt-1 font-script text-foreground">Ngobrol pakai</h3>
+              <h3 className="section-subheading mt-1 font-script text-foreground"><span>Ngobrol pakai</span></h3>
               <ul className="mt-7 border-t border-rule">
                 {languages.map((language) => (
                   <li key={language.name} className="border-b border-rule py-4">
@@ -427,7 +427,7 @@ function Index() {
 
           <div className="mt-20">
             <p className="font-display text-sm text-muted-foreground">（ Publikasi ）</p>
-            <h3 className="section-subheading mt-1 font-script text-foreground">Pernah naik cetak juga.</h3>
+            <h3 className="section-subheading mt-1 font-script text-foreground"><span>Pernah naik cetak juga.</span></h3>
             {publications.map((publication) => (
               <DocumentCard key={publication.title} url={publication.url} className="mt-7 flex-col border-y py-8">
                 <div className="flex flex-col gap-5 md:flex-row">

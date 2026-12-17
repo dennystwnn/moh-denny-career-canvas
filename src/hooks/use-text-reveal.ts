@@ -25,7 +25,7 @@ export function useTextReveal() {
         reveal(entry.target);
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+    }, { rootMargin: "0px 0px -15% 0px", threshold: 0.15 });
 
     const siblings = new Map<Element, number>();
     for (const element of elements) {
@@ -36,8 +36,14 @@ export function useTextReveal() {
       if (motion.matches) reveal(element);
       else {
         element.dataset["reveal"] = "pending";
-        observer.observe(element);
       }
+    }
+
+    // Commit the hidden starting styles before observing, including fast anchor scrolls.
+    // Otherwise the browser can merge pending and visible into the same paint.
+    if (!motion.matches) {
+      root.getBoundingClientRect();
+      elements.forEach((element) => observer.observe(element));
     }
 
     const finish = () => {

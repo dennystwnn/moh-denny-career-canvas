@@ -215,6 +215,7 @@ html[data-sky="day"] {
 }
 
 .portfolio-content [data-reveal="pending"] {
+  transition: none;
   opacity: 0;
   transform: translateY(24px);
   filter: blur(3px);
@@ -227,6 +228,9 @@ html[data-sky="day"] {
 }
 
 .section-title-handwriting {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
   font-size: clamp(3.25rem, 9vw, 7.5rem);
   font-weight: 400;
   line-height: 1.25;
@@ -264,14 +268,20 @@ html[data-sky="day"] {
 }
 
 .section-title-group .section-title-handwriting,
-.portfolio-content .section-subheading[data-reveal] {
+.portfolio-content .section-subheading[data-reveal] > span {
   clip-path: inset(-20% -8% -20% -8%);
   transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.35, 1), color 1.2s ease;
 }
 
 .section-title-group[data-reveal="pending"] .section-title-handwriting,
-.portfolio-content .section-subheading[data-reveal="pending"] {
+.portfolio-content .section-subheading[data-reveal="pending"] > span {
+  transition: none;
   clip-path: inset(-20% 108% -20% -8%);
+}
+
+/* Observe the unclipped heading box; clipping the observed box prevents intersection. */
+.section-subheading > span {
+  display: inline-block;
 }
 
 .section-title-group .section-title-label,
@@ -287,6 +297,7 @@ html[data-sky="day"] {
 
 .section-title-group[data-reveal="pending"] .section-title-label,
 .section-title-group[data-reveal="pending"] .section-title-caption {
+  transition: none;
   opacity: 0;
   filter: blur(10px);
 }
@@ -298,6 +309,7 @@ html[data-sky="day"] {
 }
 
 .section-title-group[data-reveal="pending"] .section-title-rule {
+  transition: none;
   transform: scaleX(0);
 }
 
@@ -309,7 +321,7 @@ html[data-sky="day"] {
     transition: none;
   }
   .section-title-group[data-reveal] .section-title-handwriting,
-  .portfolio-content .section-subheading[data-reveal] {
+  .portfolio-content .section-subheading[data-reveal] > span {
     clip-path: none;
     transition: none;
   }
