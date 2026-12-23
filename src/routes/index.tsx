@@ -446,8 +446,8 @@ function Index() {
       {/* Closing night scene. */}
       <section id="kontak" className="bg-hero scroll-mt-16 px-6 py-24 text-ink-foreground md:py-32">
         <div className="mx-auto max-w-4xl text-center">
-          <SectionHeading eyebrow="Sapa saya" title="Kontak" subtitle="Jangan sungkan" light>
-            Mau ngobrol soal IT, bertukar cerita, atau punya ide proyek? Kirim pesan saja. Tidak perlu pakai bahasa formal.
+          <SectionHeading eyebrow="Always happy to connect" title="Let's Connect" subtitle="Get in Touch" light>
+            Punya peluang menarik, ide untuk berkolaborasi, atau ingin berdiskusi seputar teknologi? Saya terbuka untuk terhubung dan bertukar pengalaman.
           </SectionHeading>
           <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-5">
             <a href={profile.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b border-primary pb-2 text-primary">
