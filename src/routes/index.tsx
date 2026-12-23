@@ -129,19 +129,19 @@ function Index() {
 
           <div className="relative flex min-h-svh flex-col px-6 pb-10 pt-24 sm:px-10 lg:px-12 lg:pt-20">
             <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
-              <p className="font-display text-xs tracking-[0.2em] text-ink-muted">（ PORTOFOLIO IT · 2026 ）</p>
+              <p className="font-display text-xs tracking-[0.2em] text-ink-muted">（ IT PROFESSIONAL · TECHNOLOGY ENTHUSIAST ）</p>
               <h1 className="mt-5 font-display text-4xl leading-tight text-primary xl:text-5xl">
                 （ {profile.name} ）
               </h1>
               <p className="mt-2 font-script text-4xl text-ink-foreground sm:text-5xl">
-                IT support, tanpa ribet.
+                Making Technology Work Better.
               </p>
               <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-ink-muted">
-                Menjaga komputer, jaringan, dan sistem di {profile.workplace}, supaya teman-teman bisa fokus merawat pasien.
+                Berfokus pada pemecahan masalah, pengelolaan sistem, dan eksplorasi teknologi untuk menciptakan pengalaman digital yang lebih baik..
               </p>
               <div data-text-reveal className="mt-8 flex flex-wrap justify-center gap-6 text-sm">
                 <a href="#tentang" className="inline-flex items-center gap-2 border-b border-primary pb-1 text-primary">
-                  Kenalan dulu <ArrowDown className="h-4 w-4" />
+                  Discover More <ArrowDown className="h-4 w-4" />
                 </a>
                 <a
                   href={profile.linkedin}
@@ -211,7 +211,7 @@ function Index() {
       {/* Introduction: framed illustration, a short statement, then quiet details. */}
       <section id="tentang" className="scroll-mt-20 px-6 py-24 md:py-32">
         <div className="mx-auto max-w-6xl">
-          <SectionHeading eyebrow="Kenalan dulu" title="Tentang" subtitle="Denny Setiawan" />
+          <SectionHeading eyebrow="A little about me" title="Tentang" subtitle="Denny Setiawan" />
           <div className="mt-14 border border-rule bg-card p-2 shadow-paper">
               <img
                 src={assetUrl(soloImg)}
@@ -226,7 +226,7 @@ function Index() {
           <div className="mt-14 grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
             <div>
               <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
-                Senang membuat teknologi terasa sedikit lebih mudah untuk semua orang.
+                Exploring Technology, Finding Solutions.
               </p>
               <div className="mt-8 space-y-3 text-sm text-muted-foreground">
                 <p className="inline-flex items-center gap-2">
