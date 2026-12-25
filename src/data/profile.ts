@@ -66,9 +66,7 @@ export const experiences: Experience[] = [
     current: true,
     employers: ["PT. Mitra Sentral Usaha", "PT. Qiprah Multi Service", "PT. Kanaka Wiryu Mandiri"],
     roles: [
-      { title: "IT Staff", period: "Jan 2026 — Sekarang", length: "11 bulan" },
-      { title: "IT Staff", period: "Jan 2024 — Des 2025", length: "2 tahun" },
-      { title: "IT Staff", period: "Jun 2023 — Des 2023", length: "7 bulan" },
+      { title: "IT Staff", period: "Jun 2023 — Sekarang", length: "3 tahun 7 bulan" },
     ],
     points: [
       "Melakukan troubleshooting dan perbaikan masalah jaringan (Wi-Fi, DNS, IP addressing).",
