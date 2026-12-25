@@ -120,7 +120,7 @@ function Index() {
             <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" aria-hidden="true" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-6 text-ink-foreground md:p-9">
               <div>
-                <p className="font-script text-4xl">Denny Setiawan</p>
+                <p className="font-script text-4xl">Moh. Denny Setiawan</p>
                 <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.3em] text-ink-muted">IT Staff · RSUD Nganjuk</p>
               </div>
               <p className="hidden font-mono text-[10px] uppercase tracking-[0.25em] text-ink-muted sm:block">Madiun, Jawa Timur</p>
@@ -137,7 +137,7 @@ function Index() {
                 Making Technology Work Better.
               </p>
               <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-ink-muted">
-                Berfokus pada pemecahan masalah, pengelolaan sistem, dan eksplorasi teknologi untuk menciptakan pengalaman digital yang lebih baik..
+                Berfokus pada pemecahan masalah, pengelolaan sistem, dan eksplorasi teknologi untuk menciptakan pengalaman digital yang lebih baik.
               </p>
               <div data-text-reveal className="mt-8 flex flex-wrap justify-center gap-6 text-sm">
                 <a href="#tentang" className="inline-flex items-center gap-2 border-b border-primary pb-1 text-primary">
@@ -211,7 +211,7 @@ function Index() {
       {/* Introduction: framed illustration, a short statement, then quiet details. */}
       <section id="tentang" className="scroll-mt-20 px-6 py-24 md:py-32">
         <div className="mx-auto max-w-6xl">
-          <SectionHeading eyebrow="A little about me" title="Tentang" subtitle="Denny Setiawan" />
+          <SectionHeading eyebrow="Get to Know Me" title="Tentang" subtitle="Moh. Denny Setiawan" />
           <div className="mt-14 border border-rule bg-card p-2 shadow-paper">
               <img
                 src={assetUrl(soloImg)}
@@ -268,8 +268,8 @@ function Index() {
       {/* Experience is presented as an editorial list instead of floating cards. */}
       <section id="pengalaman" className="scroll-mt-16 border-t border-rule px-6 py-24 md:py-32">
         <div className="mx-auto max-w-6xl">
-          <SectionHeading eyebrow="Perjalanan sejauh ini" title="Pengalaman" subtitle="Kerja & belajar">
-            Dari mencoba membuat web sampai membantu menjaga sistem rumah sakit.
+          <SectionHeading eyebrow="Where It All Began" title="Pengalaman" subtitle="Perjalanan, pembelajaran, dan kontribusi">
+            Setiap pengalaman menjadi bagian dari proses pengembangan kemampuan, menghadapi tantangan, dan memberikan kontribusi dalam bidang teknologi informasi.
           </SectionHeading>
           <div className="mt-14 border-t border-rule">
             {experiences.map((experience, index) => (
@@ -321,8 +321,8 @@ function Index() {
       {/* Skills and certificates use the same compact staff/cast-like list rhythm. */}
       <section id="keahlian" className="scroll-mt-20 border-t border-rule px-6 py-24 md:py-32">
         <div className="mx-auto max-w-6xl">
-          <SectionHeading eyebrow="Yang bisa saya bantu" title="Keahlian" subtitle="Teknisi & teman ngobrol">
-            Kalau komputer mendadak rewel atau jaringan mulai aneh, di sinilah saya biasanya mulai.
+          <SectionHeading eyebrow="Knowledge, skills & capabilities" title="Keahlian" subtitle="Bidang yang Ditekuni">
+            Berbagai kemampuan dan teknologi yang saya pelajari serta kembangkan melalui pengalaman kerja, pembelajaran mandiri, dan eksplorasi.
           </SectionHeading>
 
           <div className="mt-14 border-t border-rule">
@@ -393,8 +393,8 @@ function Index() {
       {/* Project entries borrow the numbered ticket/panel layout of the reference. */}
       <section id="proyek" className="scroll-mt-20 border-t border-rule px-6 py-24 md:py-32">
         <div className="mx-auto max-w-6xl">
-          <SectionHeading eyebrow="Pernah saya buat" title="Proyek" subtitle="Dirakit dari nol">
-            Bukan cuma memperbaiki—kadang saya juga merakit sesuatu dari nol.
+          <SectionHeading eyebrow="Things I've built and explored" title="Proyek" subtitle="Karya, ide, dan eksplorasi teknologi">
+            Ruang untuk berbagi proyek, eksperimen, dan berbagai hal menarik yang saya kerjakan dalam perjalanan mengenal teknologi.
           </SectionHeading>
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {projects.map((project, index) => (
@@ -427,7 +427,7 @@ function Index() {
 
           <div className="mt-20">
             <p className="font-display text-sm text-muted-foreground">（ Publikasi ）</p>
-            <h3 className="section-subheading mt-1 font-script text-foreground"><span>Pernah naik cetak juga.</span></h3>
+            <h3 className="section-subheading mt-1 font-script text-foreground"><span>Kontribusi Akademis.</span></h3>
             {publications.map((publication) => (
               <DocumentCard key={publication.title} url={publication.url} className="mt-7 flex-col border-y py-8">
                 <div className="flex flex-col gap-5 md:flex-row">
@@ -446,7 +446,7 @@ function Index() {
       {/* Closing night scene. */}
       <section id="kontak" className="bg-hero scroll-mt-16 px-6 py-24 text-ink-foreground md:py-32">
         <div className="mx-auto max-w-4xl text-center">
-          <SectionHeading eyebrow="Always happy to connect" title="Let's Connect" subtitle="Get in Touch" light>
+          <SectionHeading eyebrow="Always happy to connect" title="Let's Connect" subtitle="Mari Terhubung" light>
             Punya peluang menarik, ide untuk berkolaborasi, atau ingin berdiskusi seputar teknologi? Saya terbuka untuk terhubung dan bertukar pengalaman.
           </SectionHeading>
           <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-5">
