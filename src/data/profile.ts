@@ -238,6 +238,15 @@ export const projects: Project[] = [
     url: "",
     repo: "",
   },
+  {
+    title: "Sistem Ujian Online dan Manajemen Penilaian PKL",
+    year: "2026",
+    type: "Aplikasi web",
+    summary: "Pengembangan aplikasi ujian berbasis web yang menyediakan simulasi pengerjaan soal, penilaian otomatis, pemantauan hasil ujian, serta pengelolaan bank soal melalui dashboard guru.",
+    tech: ["v0", "Vercel", "Next.js", "React.js", "Tailwind CSS"],
+    url: "https://v0-intern-exam.vercel.app/demo", // TODO: tautan demo
+    repo: "", // TODO: tautan kode
+  },
 ];
 
 export const navItems = [
