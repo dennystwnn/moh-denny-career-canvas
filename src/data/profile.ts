@@ -3,7 +3,7 @@ export const profile = {
   name: "Moh. Denny Setiawan",
   shortName: "Denny Setiawan",
   role: "IT Technical Support · IT Consultant",
-  headline: "Teknologi yang membuat layanan rumah sakit berjalan lancar.",
+  headline: "Menghadirkan solusi teknologi yang praktis dan bermanfaat.",
   workplace: "RSUD Nganjuk",
   position: "IT Staff",
   location: "Madiun, Jawa Timur",
