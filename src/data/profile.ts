@@ -14,12 +14,12 @@ export const profile = {
   intro:
     "Sarjana Teknik Informatika dengan lebih dari 3 tahun pengalaman dukungan teknis IT, troubleshooting jaringan, dan administrasi sistem — kini IT Staff di RSUD Nganjuk.",
   about: [
-    "Saya Sarjana Teknik Informatika dengan pengalaman lebih dari 3 tahun dalam dukungan teknis IT, troubleshooting jaringan, dan administrasi sistem. Saya terbiasa menangani masalah hardware, software, dan jaringan, memberikan dukungan kepada pengguna, serta berkoordinasi dengan tim pengembang.",
-    "Saya berkomitmen untuk terus mengembangkan keterampilan teknis dan siap berkontribusi menyediakan solusi IT yang stabil dan efisien — seperti yang saya lakukan sejak 2023 sebagai IT Staff di RSUD Nganjuk.",
-    "Saya juga terlibat dalam perjalanan akreditasi rumah sakit, pengalaman yang menegaskan pentingnya kolaborasi, kerja tim, dan perbaikan berkelanjutan demi layanan kesehatan yang berkualitas dan keselamatan pasien.",
+    "Saya merupakan lulusan S1 Teknik Informatika dengan pengalaman lebih dari 3 tahun di bidang dukungan teknis IT, troubleshooting jaringan, dan administrasi sistem.",
+    "Terbiasa menangani berbagai permasalahan hardware, software, dan jaringan, memberikan dukungan teknis kepada pengguna, serta berkoordinasi dengan tim untuk memastikan sistem berjalan dengan baik.",
+    "Saya senang mempelajari teknologi baru, mengeksplorasi berbagai solusi, dan terus mengembangkan kemampuan untuk menghadapi tantangan di dunia teknologi informasi.",
   ],
   stats: [
-    { value: "3,5", label: "Tahun di RSUD Nganjuk" },
+    { value: "3 +", label: "Tahun pengalaman IT" },
     { value: "5", label: "Sertifikasi" },
     { value: "1", label: "Publikasi ilmiah" },
     { value: "4", label: "Bahasa" },
