@@ -44,8 +44,8 @@ import { useTextReveal } from "@/hooks/use-text-reveal";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [...pageMeta(
-      "Moh. Denny Setiawan — IT Support & Teman Ngobrol Teknologi",
-      "Satu halaman tentang Denny Setiawan: IT Staff RSUD Nganjuk, pengalaman, keahlian, sertifikasi, dan proyek web yang pernah dibuat.",
+      "Moh Denny – Personal Portfolio dan Career Profile",
+      "Kenali perjalanan karier, pengalaman, keahlian, proyek, dan karya profesional saya melalui website resmi.",
     ),
       { property: "og:image", content: assetUrl(heroImg) },
       { name: "twitter:image", content: assetUrl(heroImg) },
