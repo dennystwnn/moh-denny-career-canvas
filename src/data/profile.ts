@@ -51,8 +51,6 @@ export type Experience = {
   duration: string;
   kind: string;
   current?: boolean;
-  /** Perusahaan penyalur/kontrak, bila ada. */
-  employers?: string[];
   roles: { title: string; period: string; length: string }[];
   points: string[];
 };
@@ -64,7 +62,6 @@ export const experiences: Experience[] = [
     duration: "3 tahun 6 bulan",
     kind: "Rumah sakit umum daerah · Kontrak",
     current: true,
-    employers: ["PT. Mitra Sentral Usaha", "PT. Qiprah Multi Service", "PT. Kanaka Wiryu Mandiri"],
     roles: [
       { title: "IT Staff", period: "Jun 2023 — Sekarang", length: "3 tahun 7 bulan" },
     ],

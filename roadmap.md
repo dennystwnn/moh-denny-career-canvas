@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Bersihkan aset, animasi, dan data profil yang sudah tak dipakai tanpa memutus halaman lama.
 - [x] Perbaiki awal transisi tulisan dan pemicu subjudul yang tertutup efek; diperiksa gulir cepat, tautan menu, komputer, ponsel, dan tanpa animasi.
 - [x] Sesuaikan ukuran subjudul dan bedakan efek tulisan tangan, label, serta garis seperti bocchi.rocks; diperiksa komputer dan ponsel.
 - [x] Dekatkan transisi tulisan ke bocchi.rocks dengan kemunculan lembut bertahap saat digulir.
